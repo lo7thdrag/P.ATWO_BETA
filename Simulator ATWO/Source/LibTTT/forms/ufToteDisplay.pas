@@ -910,31 +910,16 @@ type
     lblMoreAmphibi: TLabel;
     pnlEnviControlMain: TPanel;
     pnlRain: TPanel;
-    lblSunny: TLabel;
-    lblLight: TLabel;
-    lblHeavy: TLabel;
     btnSunny: TRzBmpButton;
     btnLightRain: TRzBmpButton;
     btnHeavyRain: TRzBmpButton;
     pnlCloud: TPanel;
-    lblnofog: TLabel;
-    lblSlightFog: TLabel;
-    lblfogg: TLabel;
-    lblveryfog: TLabel;
     btnNoFog: TRzBmpButton;
     btnSlightFog: TRzBmpButton;
     btnfog: TRzBmpButton;
     btnVeryFog: TRzBmpButton;
     pnlSeaState: TPanel;
     lblSea: TLabel;
-    lblState1: TLabel;
-    lblState2: TLabel;
-    lblState3: TLabel;
-    lblState4: TLabel;
-    lblState5: TLabel;
-    lblState6: TLabel;
-    lblState7: TLabel;
-    lblState8: TLabel;
     btnSea1: TRzBmpButton;
     btnSea2: TRzBmpButton;
     btnSea3: TRzBmpButton;
@@ -1220,14 +1205,9 @@ type
     vrNighttimeInfra: TVrTrackBar;
     VrAtmRefract: TVrTrackBar;
     vrWind: TVrWheel;
-    Label234: TLabel;
-    Label255: TLabel;
-    Label256: TLabel;
-    Label257: TLabel;
-    edtWindDir: TEdit;
     edtWindSpeed: TEdit;
     vrCurrent: TVrWheel;
-    Panel108: TPanel;
+    pnlInputOceanCurrent: TPanel;
     Label239: TLabel;
     Label240: TLabel;
     Label241: TLabel;
@@ -1267,6 +1247,29 @@ type
     VrDaytimeVisual: TVrTrackBar;
     VrNighttimeVisual: TVrTrackBar;
     pnlEnviControlFooter: TPanel;
+    imgClose: TImage;
+    pnlInputWind: TPanel;
+    lbl24: TLabel;
+    lbl25: TLabel;
+    lbl26: TLabel;
+    lbl27: TLabel;
+    edtWindDir: TEdit;
+    imgECSunny: TImage;
+    imgECLightRain: TImage;
+    imgECHeavyRain: TImage;
+    img4: TImage;
+    img5: TImage;
+    img6: TImage;
+    img7: TImage;
+    img8: TImage;
+    img9: TImage;
+    img10: TImage;
+    img11: TImage;
+    img12: TImage;
+    img13: TImage;
+    img14: TImage;
+    img15: TImage;
+    pnlECSparator: TPanel;
     // pnlRightUp: TPanel;
     // pnlRightBottom: TPanel;
     procedure btnPlatformStatusClick(sender: TObject);
@@ -1413,8 +1416,7 @@ type
 
 	procedure Setreadyingtime1Click(Sender: TObject);
 
-	procedure edtDayVisKeyPress(Sender: TObject; var Key: Char);
-    procedure edtNightVisKeyPress(Sender: TObject; var Key: Char);
+
     procedure trbSeaStateChange(Sender: TObject);
     procedure trbBottomLostChange(Sender: TObject);
     procedure btnAbortSurfaceToSurfaceClick(Sender: TObject);
@@ -1443,8 +1445,7 @@ type
       var S: string);
     procedure RepairAll1Click(Sender: TObject);
     procedure SoundVelocityClick(Sender: TObject);
-    procedure edtDayInfraKeyPress(Sender: TObject; var Key: Char);
-    procedure edtNightInfraKeyPress(Sender: TObject; var Key: Char);
+
     procedure cbxShippingRateChange(Sender: TObject);
     procedure lvSensorOverrideSelectItem(Sender: TObject; Item: TListItem;
       Selected: Boolean);
@@ -1455,10 +1456,7 @@ type
     procedure btnChangeDisplayClick(Sender: TObject);
     procedure edtWindDirExit(Sender: TObject);
     procedure edtWindSpeedExit(Sender: TObject);
-    procedure edtDayVisExit(Sender: TObject);
-    procedure edtNightVisExit(Sender: TObject);
-    procedure edtDayInfraExit(Sender: TObject);
-    procedure edtNightInfraExit(Sender: TObject);
+
     procedure edtAttenRainRateExit(Sender: TObject);
     procedure edtAttenCloudKeyPress(Sender: TObject; var Key: Char);
     procedure edtAttenCloudExit(Sender: TObject);
@@ -1468,8 +1466,8 @@ type
     procedure edtAirTempExit(Sender: TObject);
     procedure edtCloudBaseHeightKeyPress(Sender: TObject; var Key: Char);
     procedure edtCloudBaseHeightExit(Sender: TObject);
-    procedure edtAtmRefractKeyPress(Sender: TObject; var Key: Char);
-    procedure edtAtmRefractExit(Sender: TObject);
+
+
     procedure btnCancelEnviClick(Sender: TObject);
     procedure edtSeaStateKeyPress(Sender: TObject; var Key: Char);
     procedure edtSeaStateExit(Sender: TObject);
@@ -1584,8 +1582,21 @@ type
       Shift: TShiftState; X, Y: Integer);
     procedure SideBarMouseEnter(Sender: TObject);
     procedure SideBarMouseLeave(Sender: TObject);
+    procedure SideBarButtonCancel;
+
 
     {$ENDREGION}
+
+    {$REGION ' Environment Control Form method '}
+    procedure edtVisibilityFactorChange(Sender: TObject);
+    procedure edtVisibilityFactorExit(Sender: TObject);
+    procedure edtVisibilityFactorKeyPress(Sender: TObject; var Key: Char);
+
+    procedure edtAtmRefractExit(Sender: TObject);
+    procedure edtAtmRefractKeyPress(Sender: TObject; var Key: Char);
+    procedure edtAtmosphereRefacChange(Sender: TObject);
+    {$ENDREGION}
+
 
   private
 
@@ -1926,7 +1937,7 @@ public
     {sidebar UI}
 
     procedure SmoothResizeFormTo(const ToSize: integer);
-    procedure DisablePrevious;
+//    procedure DisablePrevious;
     procedure RefreshEnvironment;
 
     public
@@ -7447,66 +7458,6 @@ begin
   end;
 end;
 
-procedure TfrmToteDisplay.edtAtmRefractExit(Sender: TObject);
-var
-  value : Integer;
-begin
-//  if not TryStrToInt(edtAtmosphereRefac.Text, value) then
-//    Exit;
-//
-//  if value > VrAtmRefract.Max then
-//    value := VrAtmRefract.Max;
-//
-  VrAtmRefract.Position := value;
-end;
-
-procedure TfrmToteDisplay.edtAtmRefractKeyPress(Sender: TObject; var Key: Char);
-var
-  ValKey : set of AnsiChar;
-  ValueData : Double;
-  rec: TrecSinc_Envi;
-  env : TEnvi;
-begin
-  ValKey := [#48 .. #57, #8, #13, #46];
-  if not(CharInSet(Key, ValKey)) then
-    Key := #0;
-
-  if Key = #13 then
-  begin
-    TryStrToFloat(edtAtmRefract.Text, ValueData);
-
-    if edtAtmRefract.Text = '' then
-      ValueData := VrAtmRefract.Position;
-
-    if ValueData > 200 then
-      ValueData := 200;
-
-    with rec do
-    begin
-      rec.Envi_Chance := E_Atmospheric_Refract_Modifier;
-
-      if lvEnviroArea.ItemIndex <> -1 then
-        rec.Envi_Type := lvEnviroArea.ItemIndex
-      else
-        rec.Envi_Type := 0;
-
-      rec.Value := ValueData;
-    end;
-
-    if Assigned(lvEnviroArea.Selected) then
-    begin
-      env := lvEnviroArea.Selected.Data;
-
-      if env is TSubArea_Enviro_Definition then
-        rec.Sub_EnviID := TSubArea_Enviro_Definition(env).FData.Enviro_Index
-      else
-        rec.Sub_EnviID := 0;
-    end;
-
-    simMgrClient.netSend_CmdSyncEnvi(rec);
-  end;
-end;
-
 procedure TfrmToteDisplay.edtAttenCloudExit(Sender: TObject);
 var
   value : Integer;
@@ -7626,23 +7577,148 @@ begin
 //
 end;
 
-procedure TfrmToteDisplay.edtDayInfraExit(Sender: TObject);
+{$REGION ' Environment Control Form method '}
+
+procedure TfrmToteDisplay.edtVisibilityFactorChange(Sender: TObject);
 var
-  value : Integer;
+  valueTemp : Integer;
 begin
-  if not TryStrToInt(edtDaytimeInfra.Text, value) then
+  if not TryStrToInt(TEdit(Sender).Text, valueTemp) then
     Exit;
 
-//  if value > vrDaytimeInfra.Max then
-//    value := vrDaytimeInfra.Max;
+  if valueTemp > 100 then
+    valueTemp := 100;
 
-  vrDaytimeInfra.Position := value;
+  TEdit(Sender).Text := IntToStr(valueTemp);
+
+  if Sender = edtdaytimevis then
+    VrDaytimeVisual.Position := valueTemp
+  else if Sender = edtNighvisual then
+    VrNighttimeVisual.Position := valueTemp
+  else if Sender = edtDaytimeInfra then
+    vrDaytimeInfra.Position := valueTemp
+  else if Sender = edtNighInfra then
+    vrNighttimeInfra.Position := valueTemp
 end;
 
-procedure TfrmToteDisplay.edtDayInfraKeyPress(Sender: TObject; var Key: Char);
+procedure TfrmToteDisplay.edtVisibilityFactorExit(Sender: TObject);
+var
+  valueTemp : Integer;
+begin
+  TryStrToInt(TEdit(Sender).Text, valueTemp);
+
+  if TEdit(Sender).Text = '' then
+    valueTemp := 0;
+
+  if valueTemp > 100 then
+    valueTemp := 100;
+
+  TEdit(Sender).Text := IntToStr(valueTemp);
+
+  if Sender = edtdaytimevis then
+    VrDaytimeVisual.Position := valueTemp
+  else if Sender = edtNighvisual then
+    VrNighttimeVisual.Position := valueTemp
+  else if Sender = edtDaytimeInfra then
+    vrDaytimeInfra.Position := valueTemp
+  else if Sender = edtNighInfra then
+    vrNighttimeInfra.Position := valueTemp
+end;
+
+procedure TfrmToteDisplay.edtVisibilityFactorKeyPress(Sender: TObject; var Key: Char);
 var
   ValKey : set of AnsiChar;
-  ValueData : Double;
+  valueTemp : Double;
+  rec: TrecSinc_Envi;
+  env : TEnvi;
+begin
+  ValKey := [#48 .. #57, #8, #13, #46];
+
+  if not(CharInSet(Key, ValKey)) then
+    Key := #0;
+
+  if Key = #13 then
+  begin
+    if TEdit(Sender).Text = '' then
+    begin
+      ShowMessage('Invalid input');
+      Exit;
+    end;
+
+    TryStrToFloat(TEdit(Sender).Text, valueTemp);
+
+    if valueTemp > 100 then
+      valueTemp := 100;
+
+    with rec do
+    begin
+      if Sender = edtdaytimevis then
+        Envi_Chance := E_Daytime_Visual_Modifier
+      else if Sender = edtNighvisual then
+        Envi_Chance := E_Nighttime_Visual_Modifier
+      else if Sender = edtDaytimeInfra then
+        Envi_Chance := E_Daytime_Infrared_Modifier
+      else if Sender = edtNighInfra then
+        Envi_Chance := E_Nighttime_Infrared_Modifier;
+
+      if lvEnviroArea.ItemIndex <> -1 then
+        Envi_Type := lvEnviroArea.ItemIndex
+      else
+        Envi_Type := 0;
+
+      Value := valueTemp;
+
+      if Assigned(lvEnviroArea.Selected) then
+      begin
+        env := lvEnviroArea.Selected.Data;
+
+        if env is TSubArea_Enviro_Definition then
+          Sub_EnviID := TSubArea_Enviro_Definition(env).FData.Enviro_Index
+        else
+          Sub_EnviID := 0;
+      end;
+    end;
+
+    simMgrClient.netSend_CmdSyncEnvi(rec);
+  end;
+end;
+
+procedure TfrmToteDisplay.edtAtmosphereRefacChange(Sender: TObject);
+var
+  valueTemp : Integer;
+begin
+  if not TryStrToInt(TEdit(Sender).Text, valueTemp) then
+    Exit;
+
+  if valueTemp > 200 then
+    valueTemp := 200;
+
+  TEdit(Sender).Text := IntToStr(valueTemp);
+  VrAtmRefract.Position := valueTemp;
+end;
+
+procedure TfrmToteDisplay.edtAtmRefractExit(Sender: TObject);
+var
+  valueTemp : Integer;
+begin
+  TryStrToInt(TEdit(Sender).Text, valueTemp);
+
+  if TEdit(Sender).Text = '' then
+    valueTemp := 0;
+
+  if valueTemp > 200 then
+    valueTemp := 200;
+
+  TEdit(Sender).Text := IntToStr(valueTemp);
+
+  TEdit(Sender).Text := IntToStr(valueTemp);
+  VrAtmRefract.Position := valueTemp;
+end;
+
+procedure TfrmToteDisplay.edtAtmRefractKeyPress(Sender: TObject; var Key: Char);
+var
+  ValKey : set of AnsiChar;
+  valueTemp : Double;
   rec: TrecSinc_Envi;
   env : TEnvi;
 begin
@@ -7652,99 +7728,44 @@ begin
 
   if Key = #13 then
   begin
-    TryStrToFloat(edtDaytimeInfra.Text, ValueData);
+    if TEdit(Sender).Text = '' then
+    begin
+      ShowMessage('Invalid input');
+      Exit;
+    end;
 
-    if edtDaytimeInfra.Text = '' then
-      ValueData := vrDaytimeInfra.Position;
+    TryStrToFloat(edtAtmRefract.Text, valueTemp);
 
-    if ValueData > 100 then
-      ValueData := 100;
+    if valueTemp > 200 then
+      valueTemp := 200;
 
     with rec do
     begin
-      rec.Envi_Chance := E_Daytime_Infrared_Modifier;
+      Envi_Chance := E_Atmospheric_Refract_Modifier;
 
       if lvEnviroArea.ItemIndex <> -1 then
-        rec.Envi_Type := lvEnviroArea.ItemIndex
+        Envi_Type := lvEnviroArea.ItemIndex
       else
-        rec.Envi_Type := 0;
+        Envi_Type := 0;
 
-      rec.Value := ValueData;
-    end;
+      Value := valueTemp;
 
-    if Assigned(lvEnviroArea.Selected) then
-    begin
-      env := lvEnviroArea.Selected.Data;
+      if Assigned(lvEnviroArea.Selected) then
+      begin
+        env := lvEnviroArea.Selected.Data;
 
-      if env is TSubArea_Enviro_Definition then
-        rec.Sub_EnviID := TSubArea_Enviro_Definition(env).FData.Enviro_Index
-      else
-        rec.Sub_EnviID := 0;
+        if env is TSubArea_Enviro_Definition then
+          Sub_EnviID := TSubArea_Enviro_Definition(env).FData.Enviro_Index
+        else
+          Sub_EnviID := 0;
+      end;
     end;
 
     simMgrClient.netSend_CmdSyncEnvi(rec);
   end;
 end;
 
-procedure TfrmToteDisplay.edtDayVisExit(Sender: TObject);
-var
-  value : Integer;
-begin
-  if not TryStrToInt(edtdaytimevis.Text, value) then
-    Exit;
-
-//  if value > VrDaytimeVisual.Max then
-//    value := VrDaytimeVisual.Max;
-
-  VrDaytimeVisual.Position := value;
-end;
-
-procedure TfrmToteDisplay.edtDayVisKeyPress(Sender: TObject; var Key: Char);
-var
-  ValKey : set of AnsiChar;
-  ValueData : Double;
-  rec: TrecSinc_Envi;
-  env : TEnvi;
-begin
-  ValKey := [#48 .. #57, #8, #13, #46];
-  if not(CharInSet(Key, ValKey)) then
-    Key := #0;
-
-  if Key = #13 then
-  begin
-    TryStrToFloat(edtdaytimevis.Text, ValueData);
-
-    if edtdaytimevis.Text = '' then
-      ValueData := VrDaytimeVisual.Position;
-
-    if ValueData > 100 then
-      ValueData := 100;
-
-    with rec do
-    begin
-      rec.Envi_Chance := E_Daytime_Visual_Modifier;
-
-      if lvEnviroArea.ItemIndex <> -1 then
-        rec.Envi_Type := lvEnviroArea.ItemIndex
-      else
-        rec.Envi_Type := 0;
-
-      rec.Value := ValueData;
-    end;
-
-    if Assigned(lvEnviroArea.Selected) then
-    begin
-      env := lvEnviroArea.Selected.Data;
-
-      if env is TSubArea_Enviro_Definition then
-        rec.Sub_EnviID := TSubArea_Enviro_Definition(env).FData.Enviro_Index
-      else
-        rec.Sub_EnviID := 0;
-    end;
-
-    simMgrClient.netSend_CmdSyncEnvi(rec);
-  end;
-end;
+{$ENDREGION}
 
 procedure TfrmToteDisplay.edtEmbarkQuantityKeyPress(Sender: TObject;
       var Key: Char);
@@ -7788,126 +7809,6 @@ begin
   begin
     if Key = #46 then
       Key := #0;
-  end;
-end;
-
-procedure TfrmToteDisplay.edtNightInfraExit(Sender: TObject);
-var
-  value : Integer;
-begin
-  if not TryStrToInt(edtNighInfra.Text, value) then
-    Exit;
-
-//  if value > vrNighttimeInfra.Max then
-//    value := vrNighttimeInfra.Max;
-
-  vrNighttimeInfra.Position := value;
-end;
-
-procedure TfrmToteDisplay.edtNightInfraKeyPress(Sender: TObject; var Key: Char);
-var
-  ValKey : set of AnsiChar;
-  ValueData : Double;
-  rec: TrecSinc_Envi;
-  env : TEnvi;
-begin
-  ValKey := [#48 .. #57, #8, #13, #46];
-  if not(CharInSet(Key, ValKey)) then
-    Key := #0;
-
-  if Key = #13 then
-  begin
-    TryStrToFloat(edtNighInfra.Text, ValueData);
-
-    if edtNighInfra.Text = '' then
-      ValueData := vrNighttimeInfra.Position;
-
-    if ValueData > 100 then
-      ValueData := 100;
-
-    with rec do
-    begin
-      rec.Envi_Chance := E_Nighttime_Infrared_Modifier;
-
-      if lvEnviroArea.ItemIndex <> -1 then
-        rec.Envi_Type := lvEnviroArea.ItemIndex
-      else
-        rec.Envi_Type := 0;
-
-      rec.Value := ValueData;
-    end;
-
-    if Assigned(lvEnviroArea.Selected) then
-    begin
-      env := lvEnviroArea.Selected.Data;
-
-      if env is TSubArea_Enviro_Definition then
-        rec.Sub_EnviID := TSubArea_Enviro_Definition(env).FData.Enviro_Index
-      else
-        rec.Sub_EnviID := 0;
-    end;
-
-    simMgrClient.netSend_CmdSyncEnvi(rec);
-  end;
-end;
-
-procedure TfrmToteDisplay.edtNightVisExit(Sender: TObject);
-var
-  value : Integer;
-begin
-  if not TryStrToInt(edtNighVisual.Text, value) then
-    Exit;
-
-//  if value > VrNighttimeVisual.Max then
-//    value := VrNighttimeVisual.Max;
-
-  VrNighttimeVisual.Position := value;
-end;
-
-procedure TfrmToteDisplay.edtNightVisKeyPress(Sender: TObject; var Key: Char);
-var
-  ValKey : set of AnsiChar;
-  ValueData : Double;
-  rec: TrecSinc_Envi;
-  env : TEnvi;
-begin
-  ValKey := [#48 .. #57, #8, #13, #46];
-  if not(CharInSet(Key, ValKey)) then
-    Key := #0;
-
-  if Key = #13 then
-  begin
-    TryStrToFloat(edtNighvisual.Text, ValueData);
-
-    if edtNighvisual.Text = '' then
-      ValueData := VrNighttimeVisual.Position;
-
-    if ValueData > 100 then
-      ValueData := 100;
-
-    with rec do
-    begin
-      rec.Envi_Chance := E_Nighttime_Visual_Modifier;
-
-      if lvEnviroArea.ItemIndex <> -1 then
-        rec.Envi_Type := lvEnviroArea.ItemIndex
-      else
-        rec.Envi_Type := 0;
-
-      rec.Value := ValueData;
-    end;
-
-    if Assigned(lvEnviroArea.Selected) then
-    begin
-    env := lvEnviroArea.Selected.Data;
-
-    if env is TSubArea_Enviro_Definition then
-      rec.Sub_EnviID := TSubArea_Enviro_Definition(env).FData.Enviro_Index
-    else
-      rec.Sub_EnviID := 0;
-    end;
-
-    simMgrClient.netSend_CmdSyncEnvi(rec);
   end;
 end;
 
@@ -8355,11 +8256,11 @@ end;
 procedure TfrmToteDisplay.setWheel;
 begin
   rw := TRotWheel.Create(self);
-  rw.Parent := edtWindDir;
+//  rw.Parent := edtWindDir;
   rw.Left := 0;
   rw.Top := 0;
-  rw.Width := edtWindDir.Width;
-  rw.Height := edtWindDir.Height;
+//  rw.Width := edtWindDir.Width;
+//  rw.Height := edtWindDir.Height;
   rw.OnDegreeChange := RotWheelAboveDegreeChange;
 
   rw1 := TRotWheel.Create(self);
@@ -9096,84 +8997,6 @@ begin
 
   rec.OrderDL := odlBand;
   simMgrClient.netSend_Cmd_DataLink(rec);
-end;
-
-procedure TfrmToteDisplay.SideBarMouseLeave(Sender: TObject);
-begin
-  if TImage(Sender).Name = 'imgPlaform' then
-    imgPlaform.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgPlaform.bmp')
-  else if TImage(Sender).Name = 'imgLogistic' then
-    imgLogistic.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgLogistic.bmp')
-  else if TImage(Sender).Name = 'imgTransport' then
-    imgTransport.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgTransport.bmp')
-//  else if TImage(Sender).Name = 'imgSam' then
-//    imgSam.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgSam.bmp')
-//  else if TImage(Sender).Name = 'imgSsm' then
-//    imgSsm.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgSsm.bmp')
-  else if TImage(Sender).Name = 'imgEnvironment' then
-    imgEnvironment.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgEnvironment.bmp')
-  else if TImage(Sender).Name = 'imgEventSummary' then
-    imgEventSummary.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgEventSummary.bmp')
-  else if TImage(Sender).Name = 'imgCubicleGroups' then
-    imgCubicleGroups.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgCubicleGroups.bmp')
-  else if TImage(Sender).Name = 'imgEnvironmentControl' then
-    imgEnvironmentControl.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgEnvironmentControl.bmp')
-    else if TImage(Sender).Name = 'imgTacticalDesplay' then
-    imgTacticalDesplay.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgTacticalDesplay.bmp');
-end;
-
-procedure TfrmToteDisplay.SideBarMouseEnter(Sender: TObject);
-begin
-   if TImage(Sender).Name = 'imgPlaform' then
-    begin
-//      if LastButton <> 1 then
-        imgPlaform.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgPlaform_Select.bmp') ;
-    end
-    else if TImage(Sender).Name = 'imgLogistic' then
-   begin
-//      if LastButton <> 2 then
-        imgLogistic.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgLogistic_Select.bmp') ;
-   end
-   else if TImage(Sender).Name = 'imgTransport' then
-   begin
-//      if LastButton <> 2 then
-        imgTransport.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgTransport_Select.bmp') ;
-   end
-//   else if TImage(Sender).Name = 'imgSam' then
-//   begin
-//      if LastButton <> 2 then
-//        imgSam.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgSam_Select.bmp') ;
-//   end
-//   else if TImage(Sender).Name = 'imgSsm' then
-//   begin
-////      if LastButton <> 2 then
-//        imgSsm.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgSsm_Select.bmp') ;
-//   end
-   else if TImage(Sender).Name = 'imgEnvironment' then
-   begin
-//      if LastButton <> 2 then
-        imgEnvironment.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgEnvironment_Select.bmp') ;
-   end
-   else if TImage(Sender).Name = 'imgEventSummary' then
-   begin
-//      if LastButton <> 2 then
-        imgEventSummary.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgEventSummary_Select.bmp') ;
-   end
-   else if TImage(Sender).Name = 'imgCubicleGroups' then
-   begin
-//      if LastButton <> 2 then
-        imgCubicleGroups.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgCubicleGroups_Select.bmp') ;
-   end
-   else if TImage(Sender).Name = 'imgEnvironmentControl' then
-   begin
-//      if LastButton <> 2 then
-        imgEnvironmentControl.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgEnvironmentControl_Select.bmp') ;
-   end
-   else if TImage(Sender).Name = 'imgTacticalDesplay' then
-   begin
-//      if LastButton <> 2 then
-        imgTacticalDesplay.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgTacticalDesplay_Select.bmp') ;
-   end
 end;
 
 procedure TfrmToteDisplay.Inactive1Click(Sender: TObject);
@@ -18474,149 +18297,209 @@ begin
   else if imgRainDisplay.Top = 0 then imgRainDisplay.Top := -250;
 end;
 
-procedure TfrmToteDisplay.SidebarButtonClick(Sender: TObject);
-var
-  Tag : Integer;
-  button : TSpeedButton;
-  Labels : TLabel;
+procedure TfrmToteDisplay.SideBarMouseLeave(Sender: TObject);
 begin
-  if Sender is TSpeedButton then
+  if TImage(Sender).Name = 'imgPlaform' then
   begin
-    button := sender as TSpeedButton;
-    Tag := button.Tag;
+    if LastButton <> 1 then
+      imgPlaform.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgPlaform.bmp')
   end
-  else if Sender is TLabel then
+  else if TImage(Sender).Name = 'imgLogistic' then
   begin
-    Labels := sender as TLabel;
-    Tag := Labels.Tag;
+    if LastButton <> 2 then
+      imgLogistic.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgLogistic.bmp')
   end
-  else
+  else if TImage(Sender).Name = 'imgTransport' then
   begin
-//    Labels := sender as TLabel;
-    Tag := 8;
-  end;
-
-  case Tag of
-    1:
-    begin
-      DisablePrevious;
-      lblPlatformOp.Font.Color := $00FAFAFA;
-      lblPlatformCub.Font.Color := $00FAFAFA;
-//    gbPlatformStatus.BringToFront;
-      btnPlatformStatus.Click;
-      LastButton := 1;
-    end;
-    2:
-    begin
-      DisablePrevious;
-      lblLogisticOp.Font.Color := $00FAFAFA;
-      lblLogisticCub.Font.Color := $00FAFAFA;
-//      gbLogisticStatus.BringToFront;
-      btnLogisticStatus.Click;
-      LastButton := 2;
-    end;
-    3:
-    begin
-      DisablePrevious;
-      lblTransportOp.Font.Color := $00FAFAFA;
-      lblTransportCub.Font.Color := $00FAFAFA;
-//      gbTransport.BringToFront;
-      LastButton := 3;
-      btnEmbarkDisembark.Click;
-    end;
-    4:
-    begin
-      DisablePrevious;
-      lblEnviOp.Font.Color := $00FAFAFA;
-      lblEnviCub.Font.Color := $00FAFAFA;
-//      gbEnvironmentStatus.BringToFront;
-      btnEnviroStatus.Click;
-      LastButton := 4;
-    end;
-    5:
-    begin
-      DisablePrevious;
-      lblEventOp.Font.Color := $00FAFAFA;
-//      gbEventSummary.BringToFront;
-      btnEventSummary.Click;
-      LastButton := 5;
-    end;
-    6:
-    begin
-      DisablePrevious;
-      lblEmitterCub.Font.Color := $00FAFAFA;
-//      gbEmitterStatus.BringToFront;
-      btEmitterStatus.Click;
-      LastButton := 6;
-    end;
-    7:
-    begin
-      DisablePrevious;
-      lblCubicle.Font.Color := $00FAFAFA;
-//      gbCubicleGroups.BringToFront;
-      btnCubicleGroups.Click;
-      LastButton := 7;
-    end;
-    8:
-    begin
-      DisablePrevious;
-      lblEnviControl.Font.Color := $00FAFAFA;
-//      gbEnvironmentControl.BringToFront;
-      btnEnviroControl.Click;
-      LastButton := 8;
-    end;
-    9:
-    begin
-      DisablePrevious;
-      VSlidingTrans.ShowHideBtnProc;
-      lblView.Font.Color := $00FAFAFA;
-      LastButton := 9;
-    end;
+    if LastButton <> 3 then
+      imgTransport.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgTransport.bmp')
+  end
+  else if TImage(Sender).Name = 'imgSam' then
+  begin
+    if LastButton <> 4 then
+        imgSam.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgSam.bmp')
+  end
+  else if TImage(Sender).Name = 'imgSsm' then
+  begin
+    if LastButton <> 5 then
+        imgSsm.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgSsm.bmp')
+  end
+  else if TImage(Sender).Name = 'imgEnvironment' then
+  begin
+    if LastButton <> 6 then
+        imgEnvironment.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgEnvironment.bmp')
+  end
+  else if TImage(Sender).Name = 'imgEventSummary' then
+  begin
+    if LastButton <> 7 then
+        imgEventSummary.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgEventSummary.bmp')
+  end
+  else if TImage(Sender).Name = 'imgCubicleGroups' then
+  begin
+    if LastButton <> 8 then
+        imgCubicleGroups.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgCubicleGroups.bmp')
+  end
+  else if TImage(Sender).Name = 'imgEnvironmentControl' then
+  begin
+    if LastButton <> 9 then
+        imgEnvironmentControl.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgEnvironmentControl.bmp')
+  end
+  else if TImage(Sender).Name = 'imgTacticalDesplay' then
+  begin
+//    if LastButton <> 3 then
+        imgTacticalDesplay.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgTacticalDesplay.bmp')
+  end
+  else if TImage(Sender).Name = 'imgClose' then
+  begin
+//    if LastButton <> 3 then
+        imgClose.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgClose.bmp');
   end;
 end;
 
-procedure TfrmToteDisplay.DisablePrevious;
+procedure TfrmToteDisplay.SideBarMouseEnter(Sender: TObject);
 begin
-  case LastButton of
+   if TImage(Sender).Name = 'imgPlaform' then
+    begin
+//      if LastButton <> 1 then
+        imgPlaform.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgPlaform_Select.bmp') ;
+    end
+    else if TImage(Sender).Name = 'imgLogistic' then
+   begin
+//      if LastButton <> 2 then
+        imgLogistic.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgLogistic_Select.bmp') ;
+   end
+   else if TImage(Sender).Name = 'imgTransport' then
+   begin
+//      if LastButton <> 3 then
+        imgTransport.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgTransport_Select.bmp') ;
+   end
+   else if TImage(Sender).Name = 'imgSam' then
+   begin
+//      if LastButton <> 4 then
+        imgSam.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgSam_Select.bmp') ;
+   end
+   else if TImage(Sender).Name = 'imgSsm' then
+   begin
+//      if LastButton <> 5 then
+        imgSsm.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgSsm_Select.bmp') ;
+   end
+   else if TImage(Sender).Name = 'imgEnvironment' then
+   begin
+//      if LastButton <> 6 then
+        imgEnvironment.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgEnvironment_Select.bmp') ;
+   end
+   else if TImage(Sender).Name = 'imgEventSummary' then
+   begin
+//      if LastButton <> 7 then
+        imgEventSummary.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgEventSummary_Select.bmp') ;
+   end
+   else if TImage(Sender).Name = 'imgCubicleGroups' then
+   begin
+//      if LastButton <> 8 then
+        imgCubicleGroups.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgCubicleGroups_Select.bmp') ;
+   end
+   else if TImage(Sender).Name = 'imgEnvironmentControl' then
+   begin
+//      if LastButton <> 9 then
+        imgEnvironmentControl.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgEnvironmentControl_Select.bmp') ;
+   end
+   else if TImage(Sender).Name = 'imgTacticalDesplay' then
+   begin
+      imgTacticalDesplay.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgTacticalDesplay_Select.bmp') ;
+   end
+   else if TImage(Sender).Name = 'imgClose' then
+   begin
+      imgClose.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgClose_Select.bmp') ;
+   end
+end;
+
+procedure TfrmToteDisplay.SideBarButtonCancel;
+begin
+  if LastButton <> 1 then
+    imgPlaform.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgPlaform.bmp');
+  if LastButton <> 2 then
+    imgLogistic.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgLogistic.bmp');
+  if LastButton <> 3 then
+    imgTransport.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgTransport.bmp');
+  if LastButton <> 4 then
+    imgSam.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgSam.bmp');
+  if LastButton <> 5 then
+    imgSsm.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgSsm.bmp');
+  if LastButton <> 6 then
+    imgEnvironment.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgEnvironment.bmp');
+  if LastButton <> 7 then
+    imgEventSummary.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgEventSummary.bmp');
+  if LastButton <> 8 then
+    imgCubicleGroups.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgCubicleGroups.bmp');
+  if LastButton <> 9 then
+    imgEnvironmentControl.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Main\imgEnvironmentControl.bmp');
+end;
+
+procedure TfrmToteDisplay.SidebarButtonClick(Sender: TObject);
+begin
+  case TImage(Sender).Tag of
     1:
     begin
-      lblPlatformOp.Font.Color := $00777777;
-      lblPlatformCub.Font.Color := $00777777;
+      btnPlatformStatus.Click;
+      LastButton := 1;
+      SideBarButtonCancel;
     end;
     2:
     begin
-      lblLogisticOp.Font.Color := $00777777;
-      lblLogisticCub.Font.Color := $00777777;
+      btnLogisticStatus.Click;
+      LastButton := 2;
+      SideBarButtonCancel;
     end;
     3:
     begin
-      lblTransportOp.Font.Color := $00777777;
-      lblTransportCub.Font.Color := $00777777;
+      btnEmbarkDisembark.Click;
+      LastButton := 3;
+      SideBarButtonCancel;
     end;
     4:
     begin
-      lblEnviOp.Font.Color := $00777777;
-      lblEnviCub.Font.Color := $00777777;
+      btnSurfaceToAir.Click;
+      LastButton := 4;
+      SideBarButtonCancel;
     end;
     5:
     begin
-      lblEventOp.Font.Color := $00777777;
+      btnSurfaceToSurface.Click;
+      LastButton := 5;
+      SideBarButtonCancel;
     end;
     6:
     begin
-      lblEmitterCub.Font.Color := $00777777;
+      btnEnviStatus.Click;
+      LastButton := 6;
+      SideBarButtonCancel;
     end;
     7:
     begin
-      lblCubicle.Font.Color := $00777777;
+      btnEventSummary.Click;
+      LastButton := 7;
+      SideBarButtonCancel;
     end;
     8:
     begin
-      lblEnviControl.Font.Color := $00777777;
+      btnCubicleGroups.Click;
+      LastButton := 8;
+      SideBarButtonCancel;
     end;
     9:
     begin
-      lblView.Font.Color := $00777777;
+      btnEnviroControl.Click;
+      LastButton := 9;
+      SideBarButtonCancel;
+    end;
+    10:
+    begin
+      VSlidingTrans.ShowHideBtnProc;
+//      LastButton := 10;
+    end;
+    11:
+    begin
+      Close;
     end;
   end;
 end;
