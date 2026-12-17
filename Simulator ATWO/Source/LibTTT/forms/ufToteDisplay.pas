@@ -369,7 +369,7 @@ type
     GroupBox9: TGroupBox;
     GroupBox10: TGroupBox;
     gbEnvironmentStatus: TPanel;
-    Panel3: TPanel;
+    pnlEnviStatusHeader: TPanel;
     Panel21: TPanel;
     gbMessageHandlingSystem: TPanel;
     Panel8: TPanel;
@@ -1029,7 +1029,6 @@ type
     pnlEnviStatus: TPanel;
     pnlEnvironmentDisplay: TPanel;
     pnlStateDisplay: TPanel;
-    imgBgState: TImage;
     pnlOceanWind: TPanel;
     pnlWindDisplay: TPanel;
     pnlOceandDisplay: TPanel;
@@ -1196,7 +1195,6 @@ type
     btnDetailBase: TButton;
     Panel2: TPanel;
     Label29: TLabel;
-    ScrollBox5: TScrollBox;
     Label229: TLabel;
     Label231: TLabel;
     lblCrew: TLabel;
@@ -1270,6 +1268,8 @@ type
     img14: TImage;
     img15: TImage;
     pnlECSparator: TPanel;
+    pnlESSparator: TPanel;
+    pnl1: TPanel;
     // pnlRightUp: TPanel;
     // pnlRightBottom: TPanel;
     procedure btnPlatformStatusClick(sender: TObject);
@@ -2074,9 +2074,6 @@ begin
   gbEnvironmentStatus.BringToFront;
   ge := (simMgrClient).GameEnvironment;
 
-//  Label111.Caption := Char(176) + 'C';
-//  Label108.Caption := Char(176) + 'C';
-
   with ge.FData do
   begin
     lblSpeedWIndTrue.Caption              := FormatSpeed(Wind_Speed);
@@ -2151,7 +2148,7 @@ begin
       0 :
       begin
         lblSeaStatDesc.Caption           := 'Calm (glassy)';
-        imgSeaState.Picture.LoadFromFile('data\Image Interface\Tote\MiniPic\1_Sea.png');
+        imgSeaState.Picture.LoadFromFile(vGameDataSetting.DataPath + 'Image Interface\Tote\MiniPic\1_Sea.png');
       end;
       1 :
       begin
@@ -5132,7 +5129,7 @@ begin
     pnlOtherIndicator.Top := pnlOtherIndicator.Top - 125;
     pnlOtherIndicator.Left := 310;
     pnlPlatSensor.Height := 320;
-    imgBgState.Picture.LoadFromFile(vGameDataSetting.DataPath + 'Image Interface\Tote\State\Small.png');
+//    imgBgState.Picture.LoadFromFile(vGameDataSetting.DataPath + 'Image Interface\Tote\State\Small.png');
   end;
 end;
 
