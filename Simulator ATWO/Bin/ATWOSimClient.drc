@@ -1749,114 +1749,114 @@ END
 /* c:\program files (x86)\embarcadero\studio\20.0\lib\Win32\release\Controls.res */
 /* c:\program files (x86)\embarcadero\studio\20.0\lib\Win32\release\KeyboardLayouts.res */
 /* c:\program files (x86)\embarcadero\studio\20.0\lib\Win32\release\Buttons.res */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uDataModuleTTT.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufProgress.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uSelectRecipient.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uDataModuleTTT.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufProgress.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uSelectRecipient.dfm */
 /* c:\program files (x86)\embarcadero\studio\20.0\lib\Win32\release\ExtDlgs.res */
-/* C:\Komponen\TMS Instrumentation Workshop v2.0.0.0 for Rio\VRCURSORS.D32 */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uLaunchPlatform.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmControlled.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmFireControl.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufmDetailPlan.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frmWeapon\ufmWeaponCtrl.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufTrackTargetDetail.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\ufLog.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufSurfaceToSurfaceMissile.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frmWeapon\ufrmNGSGunSetup.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frmWeapon\ufrmGunAutoManual.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frmWeapon\ufrmGunCIWS.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmWeapon.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmCounterMeasure.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmEMCON.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uDetailRouteLogistic.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmLogisticCalculation.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmKeyboard.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uOverlayTemplateEditor.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uSettingCoordinate.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uLogisticCalculation.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uLogisticChange.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmMapWindow.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmSensor.dfm */
-/* C:\Komponen\TMS Instrumentation Workshop v2.0.0.0 for Rio\VRWHEEL.D32 */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uWaypointCopy.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uSaveWaypoint.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uWaypointEditor.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmPlatformGuidance.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uFLanding.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufTransportEmbarkasi.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufLandTemp.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufReturnToBase.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmOwnShip.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uChangeSonobuoyDepth.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uChangeSonobuoyEndurance.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uTransferSonobuoy.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uChangeTorpedoDepth.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uChangeTorpedoCourse.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\monitor\uRotateMonitor.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufmTimeOfRaid.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uBrowseMap.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uRuler.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmViewWasdal.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmTools.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmTrackDetails.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmPlatformInfo.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frmGroupName.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmGuidance.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmRadar.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmWeapon.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmC.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmFireControl.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmEMCON.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmLogistic.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmGeneraPfTools.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmPlatformTools.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmHelp.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmTop.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmMapTools.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmRight.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\ufrmLaunchRPCount.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\plotterUI\ufrmRightToolsPlotter.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\plotterUI\ufrmLeftToolsPlotter.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\plotterUI\ufrmTopPlotter.dfm */
-/* C:\Komponen\Raize Components 6.2.3 FS D10.4 Sydney\Source\RzCommonBitmaps.res */
-/* C:\Komponen\Raize Components 6.2.3 FS D10.4 Sydney\Source\RzCommonCursors.res */
-/* C:\Komponen\Raize Components 6.2.3 FS D10.4 Sydney\Source\RzCmboBx.res */
-/* C:\Komponen\Raize Components 6.2.3 FS D10.4 Sydney\Source\RzToolbarForm.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uPictureCentreControl.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uTrackHistory.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uPictureFilter.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uRPLibrary.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufEditRealTimeTrack.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufChangeTrackNumber.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufMergeTracks.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufEditNonRealTimeTrack.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\AOPRRemote\uRemoteHost.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uFormationMembersDetail.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uFormationAddRemMembers.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uFormationEditorPanel.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uFormationEditorForm.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\AOPRReplay\uSnapshotDLG.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uSimbolTaktis.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uStrategiEditor.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uShipTacticalInfo.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uGotoTime.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufDeployMine.dfm */
+/* C:\Komponen\DbEditor TTT\TMS Instrumentation Workshop v2.0.0.0 for Rio\VRCURSORS.D32 */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uLaunchPlatform.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmControlled.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmFireControl.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufmDetailPlan.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frmWeapon\ufmWeaponCtrl.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufTrackTargetDetail.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\ufLog.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufSurfaceToSurfaceMissile.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frmWeapon\ufrmNGSGunSetup.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frmWeapon\ufrmGunAutoManual.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frmWeapon\ufrmGunCIWS.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmWeapon.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmCounterMeasure.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmEMCON.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uDetailRouteLogistic.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmLogisticCalculation.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmKeyboard.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uOverlayTemplateEditor.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uSettingCoordinate.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uLogisticCalculation.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uLogisticChange.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmMapWindow.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmSensor.dfm */
+/* C:\Komponen\DbEditor TTT\TMS Instrumentation Workshop v2.0.0.0 for Rio\VRWHEEL.D32 */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uWaypointCopy.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uSaveWaypoint.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uWaypointEditor.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmPlatformGuidance.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uFLanding.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufTransportEmbarkasi.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufLandTemp.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufReturnToBase.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frames\ufmOwnShip.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uChangeSonobuoyDepth.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uChangeSonobuoyEndurance.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uTransferSonobuoy.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uChangeTorpedoDepth.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uChangeTorpedoCourse.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\monitor\uRotateMonitor.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufmTimeOfRaid.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uBrowseMap.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uRuler.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmViewWasdal.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmTools.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmTrackDetails.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmPlatformInfo.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\frmGroupName.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmGuidance.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmRadar.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmWeapon.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmC.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmFireControl.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmEMCON.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmLogistic.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmGeneraPfTools.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmPlatformTools.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmHelp.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmTop.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmMapTools.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\wasdalUI\ufrmRight.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\ufrmLaunchRPCount.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\plotterUI\ufrmRightToolsPlotter.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\plotterUI\ufrmLeftToolsPlotter.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\plotterUI\ufrmTopPlotter.dfm */
+/* C:\Komponen\DbEditor TTT\Raize Components 6.2.3 FS D10.4 Sydney\Source\RzCommonBitmaps.res */
+/* C:\Komponen\DbEditor TTT\Raize Components 6.2.3 FS D10.4 Sydney\Source\RzCommonCursors.res */
+/* C:\Komponen\DbEditor TTT\Raize Components 6.2.3 FS D10.4 Sydney\Source\RzCmboBx.res */
+/* C:\Komponen\DbEditor TTT\Raize Components 6.2.3 FS D10.4 Sydney\Source\RzToolbarForm.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uPictureCentreControl.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uTrackHistory.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uPictureFilter.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uRPLibrary.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufEditRealTimeTrack.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufChangeTrackNumber.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufMergeTracks.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufEditNonRealTimeTrack.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\AOPRRemote\uRemoteHost.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uFormationMembersDetail.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uFormationAddRemMembers.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uFormationEditorPanel.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uFormationEditorForm.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\AOPRReplay\uSnapshotDLG.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uSimbolTaktis.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uStrategiEditor.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uShipTacticalInfo.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uGotoTime.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufDeployMine.dfm */
 /* c:\program files (x86)\embarcadero\studio\20.0\lib\Win32\release\Vcl.DBLogDlg.dfm */
 /* c:\program files (x86)\embarcadero\studio\20.0\lib\Win32\release\Vcl.DBPWDlg.dfm */
 /* c:\program files (x86)\embarcadero\studio\20.0\lib\Win32\release\DBCtrls.res */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uPlottingTime.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uSaveAsPlotting.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uSaveAsOverlay.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufTacticalDisplay.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uNewMessage.dfm */
-/* C:\Komponen\TMS Instrumentation Workshop v2.0.0.0 for Rio\VRTRACKBAR.D32 */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufmInputTrackId.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufmDisembarkWith.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufrmPlatformBaseDetail.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufToteDisplay.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufDBSetting.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\ufChangeTrackNum.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\plotterUI\ufrmRightPlotter.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\plotterUI\ufrmLeftPlotter.dfm */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\ATWOSimClient.res */
-/* D:\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\ATWOSimClient.drf */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uPlottingTime.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uSaveAsPlotting.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uSaveAsOverlay.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufTacticalDisplay.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\uNewMessage.dfm */
+/* C:\Komponen\DbEditor TTT\TMS Instrumentation Workshop v2.0.0.0 for Rio\VRTRACKBAR.D32 */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufmInputTrackId.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufmDisembarkWith.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufrmPlatformBaseDetail.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufToteDisplay.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\LibTTT\forms\ufDBSetting.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\ufChangeTrackNum.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\plotterUI\ufrmRightPlotter.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\formClient\plotterUI\ufrmLeftPlotter.dfm */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\ATWOSimClient.res */
+/* D:\Trash\Recycle\P.ATWO_BETA\Simulator ATWO\Source\SimClient.src\ATWOSimClient.drf */

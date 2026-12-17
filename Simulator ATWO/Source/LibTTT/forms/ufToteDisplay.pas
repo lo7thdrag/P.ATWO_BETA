@@ -251,15 +251,12 @@ type
     Panel97: TPanel;
     Label143: TLabel;
     gbEnvironmentControl: TPanel;
-    Panel16: TPanel;
-    Panel22: TPanel;
-    Panel54: TPanel;
-    Panel23: TPanel;
-    Panel55: TPanel;
+    pnlEnviHeader: TPanel;
+    pnlSubEnvi: TPanel;
+    pnlEnviControlLama: TPanel;
     Panel56: TPanel;
     btnApplyEnvi: TButton;
     btnCancelEnvi: TButton;
-    Panel92: TPanel;
     GroupBox6: TGroupBox;
     Label167: TLabel;
     Label168: TLabel;
@@ -753,7 +750,6 @@ type
     pnlContentResponsibility: TPanel;
     pnlTabPlatform: TPanel;
     pnlTabResponsibility: TPanel;
-    Panel85: TPanel;
     pnlAboveWater: TPanel;
     pnlBoundaries: TPanel;
     pnlSurfaceAndSub: TPanel;
@@ -912,25 +908,19 @@ type
     lblMoreCraft: TLabel;
     ScrollBox1: TScrollBox;
     lblMoreAmphibi: TLabel;
-    pnlEnvi: TPanel;
+    pnlEnviControlMain: TPanel;
     pnlRain: TPanel;
-    lblRain: TLabel;
     lblSunny: TLabel;
     lblLight: TLabel;
     lblHeavy: TLabel;
-    edtRainRate: TEdit;
-    trbRainRate: TTrackBar;
     btnSunny: TRzBmpButton;
     btnLightRain: TRzBmpButton;
     btnHeavyRain: TRzBmpButton;
     pnlCloud: TPanel;
-    lblCloud: TLabel;
     lblnofog: TLabel;
     lblSlightFog: TLabel;
     lblfogg: TLabel;
     lblveryfog: TLabel;
-    edtCloud: TEdit;
-    trbCloud: TTrackBar;
     btnNoFog: TRzBmpButton;
     btnSlightFog: TRzBmpButton;
     btnfog: TRzBmpButton;
@@ -945,8 +935,6 @@ type
     lblState6: TLabel;
     lblState7: TLabel;
     lblState8: TLabel;
-    edtSea: TEdit;
-    trbSea: TTrackBar;
     btnSea1: TRzBmpButton;
     btnSea2: TRzBmpButton;
     btnSea3: TRzBmpButton;
@@ -962,7 +950,6 @@ type
     Label162: TLabel;
     Label174: TLabel;
     Label176: TLabel;
-    lblVisibility: TLabel;
     edtDaytimeInfra: TEdit;
     edtdaytimevis: TEdit;
     edtNighInfra: TEdit;
@@ -976,8 +963,6 @@ type
     Label238: TLabel;
     edtAtmosphereRefac: TEdit;
     pnlWind: TPanel;
-    lblWind: TLabel;
-    GroupBox1: TGroupBox;
     pnlOceanCurr: TPanel;
     lblOcean: TLabel;
     GroupBox3: TGroupBox;
@@ -1226,7 +1211,6 @@ type
     btnDetailBase: TButton;
     Panel2: TPanel;
     Label29: TLabel;
-    ScrollBox4: TScrollBox;
     ScrollBox5: TScrollBox;
     Label229: TLabel;
     Label231: TLabel;
@@ -1236,7 +1220,6 @@ type
     vrNighttimeInfra: TVrTrackBar;
     VrAtmRefract: TVrTrackBar;
     vrWind: TVrWheel;
-    Panel83: TPanel;
     Label234: TLabel;
     Label255: TLabel;
     Label256: TLabel;
@@ -1276,7 +1259,6 @@ type
     Image6: TImage;
     Label245: TLabel;
     imgAthmospheric: TImage;
-    Label246: TLabel;
     imgWind: TImage;
     Label258: TLabel;
     imgPnlOcean: TImage;
@@ -1284,6 +1266,7 @@ type
     Label259: TLabel;
     VrDaytimeVisual: TVrTrackBar;
     VrNighttimeVisual: TVrTrackBar;
+    pnlEnviControlFooter: TPanel;
     // pnlRightUp: TPanel;
     // pnlRightBottom: TPanel;
     procedure btnPlatformStatusClick(sender: TObject);
@@ -4548,29 +4531,29 @@ begin
     simMgrClient.netSend_CmdSyncEnvi(rec);
   end;
   //---------------set envi rain rate--------------------//
-  if TryStrToFloat(edtRainRate.Text, ValueData) and
-    (simMgrClient.GameEnvironment.FData.Rain_Rate <> ValueData) then
-  begin
-    with rec do
-    begin
-      Envi_Chance := E_Rain_Rate;
-      Value := ValueData;
-    end;
-
-    simMgrClient.netSend_CmdSyncEnvi(rec);
-  end;
+//  if TryStrToFloat(edtRainRate.Text, ValueData) and
+//    (simMgrClient.GameEnvironment.FData.Rain_Rate <> ValueData) then
+//  begin
+//    with rec do
+//    begin
+//      Envi_Chance := E_Rain_Rate;
+//      Value := ValueData;
+//    end;
+//
+//    simMgrClient.netSend_CmdSyncEnvi(rec);
+//  end;
   //---------------set envi cloud attenuation--------------------//
-  if TryStrToFloat(edtCloud.Text, ValueData) and
-    (simMgrClient.GameEnvironment.FData.Cloud_Attenuation <> ValueData) then
-  begin
-    with rec do
-    begin
-      Envi_Chance := E_Cloud_Attenuation;
-      Value := ValueData;
-    end;
-
-    simMgrClient.netSend_CmdSyncEnvi(rec);
-  end;
+//  if TryStrToFloat(edtCloud.Text, ValueData) and
+//    (simMgrClient.GameEnvironment.FData.Cloud_Attenuation <> ValueData) then
+//  begin
+//    with rec do
+//    begin
+//      Envi_Chance := E_Cloud_Attenuation;
+//      Value := ValueData;
+//    end;
+//
+//    simMgrClient.netSend_CmdSyncEnvi(rec);
+//  end;
   //---------------set envi Barometric preasure--------------------//
   if TryStrToFloat(edtBarometricPressure.Text, ValueData) and
     (simMgrClient.GameEnvironment.FData.Barometric_Pressure <> ValueData) then
@@ -4778,17 +4761,17 @@ begin
     simMgrClient.netSend_CmdSyncEnvi(rec);
   end;
   //---------------set envi sea state--------------------//
-  if TryStrToInt(edtSea.Text, ValueInt) and
-    (simMgrClient.GameEnvironment.FData.Sea_State <> ValueInt) then
-  begin
-    with rec do
-    begin
-      Envi_Chance := E_Sea_State;
-      Value := ValueInt;
-    end;
-
-    simMgrClient.netSend_CmdSyncEnvi(rec);
-  end;
+//  if TryStrToInt(edtSea.Text, ValueInt) and
+//    (simMgrClient.GameEnvironment.FData.Sea_State <> ValueInt) then
+//  begin
+//    with rec do
+//    begin
+//      Envi_Chance := E_Sea_State;
+//      Value := ValueInt;
+//    end;
+//
+//    simMgrClient.netSend_CmdSyncEnvi(rec);
+//  end;
   //---------------set envi bottom loss coefficient--------------------//
   if TryStrToFloat(edtBottomLost.Text, ValueData) and
     (simMgrClient.GameEnvironment.FData.Bottomloss_Coefficient <> ValueData) then
@@ -6402,12 +6385,12 @@ end;
 
 procedure TfrmToteDisplay.trbAttenCloudChange(sender: TObject);
 begin
-  edtCloud.Text := IntToStr(trbCloud.Position);
+//  edtCloud.Text := IntToStr(trbCloud.Position);
 end;
 
 procedure TfrmToteDisplay.trbAttenRainRateChange(sender: TObject);
 begin
-  edtRainRate.Text := IntToStr(trbRainRate.Position);
+//  edtRainRate.Text := IntToStr(trbRainRate.Position);
 end;
 
 procedure TfrmToteDisplay.trbBottomLostChange(Sender: TObject);
@@ -6437,7 +6420,7 @@ end;
 
 procedure TfrmToteDisplay.trbSeaStateChange(Sender: TObject);
 begin
-  edtSea.Text := IntToStr(trbSea.Position);
+//  edtSea.Text := IntToStr(trbSea.Position);
 end;
 
 procedure TfrmToteDisplay.Damage2Click(sender: TObject);
@@ -7528,45 +7511,45 @@ procedure TfrmToteDisplay.edtAttenCloudExit(Sender: TObject);
 var
   value : Integer;
 begin
-  if not TryStrToInt(edtCloud.Text, value) then
-    Exit;
-
-  if value > trbCloud.Max then
-    value := trbCloud.Max;
-
-  trbCloud.Position := value;
+//  if not TryStrToInt(edtCloud.Text, value) then
+//    Exit;
+//
+//  if value > trbCloud.Max then
+//    value := trbCloud.Max;
+//
+//  trbCloud.Position := value;
 end;
 
 procedure TfrmToteDisplay.edtAttenCloudKeyPress(Sender: TObject; var Key: Char);
 var
   value : Integer;
 begin
-  if not (Key in [#48 .. #57, #8, #13]) then
-    Key := #0;
-
-  if Key = #13 then
-  begin
-    if not TryStrToInt(edtCloud.Text, value) then
-      Exit;
-
-    if value > trbCloud.Max then
-      value := trbCloud.Max;
-
-    trbCloud.Position := value;
-  end;
+//  if not (Key in [#48 .. #57, #8, #13]) then
+//    Key := #0;
+//
+//  if Key = #13 then
+//  begin
+//    if not TryStrToInt(edtCloud.Text, value) then
+//      Exit;
+//
+//    if value > trbCloud.Max then
+//      value := trbCloud.Max;
+//
+//    trbCloud.Position := value;
+//  end;
 end;
 
 procedure TfrmToteDisplay.edtAttenRainRateExit(Sender: TObject);
 var
   value : Integer;
 begin
-  if not TryStrToInt(edtRainRate.Text, value) then
-    Exit;
-
-  if value > trbRainRate.Max then
-    value := trbRainRate.Max;
-
-  trbRainRate.Position := value;
+//  if not TryStrToInt(edtRainRate.Text, value) then
+//    Exit;
+//
+//  if value > trbRainRate.Max then
+//    value := trbRainRate.Max;
+//
+//  trbRainRate.Position := value;
 end;
 
 procedure TfrmToteDisplay.edtAttenRainRateKeyPress(Sender: TObject;
@@ -7574,19 +7557,19 @@ procedure TfrmToteDisplay.edtAttenRainRateKeyPress(Sender: TObject;
 var
   value : Integer;
 begin
-  if not (Key in [#48 .. #57, #8, #13]) then
-    Key := #0;
-
-  if Key = #13 then
-  begin
-    if not TryStrToInt(edtRainRate.Text, value) then
-      Exit;
-
-    if value > trbRainRate.Max then
-      value := trbRainRate.Max;
-
-    trbRainRate.Position := value;
-  end;
+//  if not (Key in [#48 .. #57, #8, #13]) then
+//    Key := #0;
+//
+//  if Key = #13 then
+//  begin
+//    if not TryStrToInt(edtRainRate.Text, value) then
+//      Exit;
+//
+//    if value > trbRainRate.Max then
+//      value := trbRainRate.Max;
+//
+//    trbRainRate.Position := value;
+//  end;
 end;
 
 procedure TfrmToteDisplay.edtBarometricPressureExit(Sender: TObject);
@@ -8026,35 +8009,35 @@ procedure TfrmToteDisplay.edtSeaStateExit(Sender: TObject);
 var
   value : Integer;
 begin
-  if not TryStrToInt(edtSea.Text, value) then
-    Exit;
-
-  if value > trbSea.Max then
-    value := trbSea.Max;
-
-  trbSea.Position := value;
+//  if not TryStrToInt(edtSea.Text, value) then
+//    Exit;
+//
+//  if value > trbSea.Max then
+//    value := trbSea.Max;
+//
+//  trbSea.Position := value;
 end;
 
 procedure TfrmToteDisplay.edtSeaStateKeyPress(Sender: TObject; var Key: Char);
 var
   value : Integer;
 begin
-  if not (Key in [#48 .. #57, #8, #13]) then
-    Key := #0;
-
-  if Key = #13 then
-  begin
-    if not TryStrToInt(edtSea.Text, value) then
-      Exit;
-
-    if value > trbSea.Max then
-      value := trbSea.Max;
-
-    trbSea.Position := value;
-
-    applyEnviAboveWater;
-    applyEnviSurfaceSubsurface;
-  end;
+//  if not (Key in [#48 .. #57, #8, #13]) then
+//    Key := #0;
+//
+//  if Key = #13 then
+//  begin
+//    if not TryStrToInt(edtSea.Text, value) then
+//      Exit;
+//
+//    if value > trbSea.Max then
+//      value := trbSea.Max;
+//
+//    trbSea.Position := value;
+//
+//    applyEnviAboveWater;
+//    applyEnviSurfaceSubsurface;
+//  end;
 end;
 
 procedure TfrmToteDisplay.edtStateKeyPress(Sender: TObject; var Key: Char);
@@ -10938,8 +10921,8 @@ begin
       t := SecondToTime(Period_of_Twilight);
       lblEnviCtrlPeriodTwilight.Caption := FormatDateTime('hh : nn : ss', t);
 
-      trbRainRate.Position := Rain_Rate;
-      trbCloud.Position := Cloud_Attenuation;
+//      trbRainRate.Position := Rain_Rate;
+//      trbCloud.Position := Cloud_Attenuation;
 
       edtBarometricPressure.Text := FormatFloat('000.0', Barometric_Pressure);
       edtAirTemp.Text := FormatFloat('00.0', Air_Temperature);
@@ -10967,9 +10950,9 @@ begin
       edtSubSurfaceDuctUp.Text := FloatToStr(Upper_Limit_Sub_Duct_Depth);
       edtSubSurfaceDuctLow.Text := FloatToStr(Lower_Limit_Sub_Duct_Depth);
 
-      trbSea.SetTick(Sea_State);
-      edtSea.Text := IntToStr(Sea_State);
-      trbSea.Position := Sea_State;
+//      trbSea.SetTick(Sea_State);
+//      edtSea.Text := IntToStr(Sea_State);
+//      trbSea.Position := Sea_State;
 
       trbBottomLost.SetTick(Bottomloss_Coefficient);
       edtBottomLost.Text := IntToStr(Bottomloss_Coefficient);
@@ -10979,11 +10962,11 @@ begin
       edtAvgOceanDepth.Text := FloatToStr(Ave_Ocean_Depth);
       edtShadowZone.Text := FloatToStr(Shadow_Zone_Trans_Loss);
 
-      edtRainRate.Text := IntToStr(Rain_Rate);
-      trbRainRate.SetTick(Rain_Rate);
+//      edtRainRate.Text := IntToStr(Rain_Rate);
+//      trbRainRate.SetTick(Rain_Rate);
 
-      edtCloud.Text := IntToStr(Cloud_Attenuation);
-      trbCloud.SetTick(Cloud_Attenuation);
+//      edtCloud.Text := IntToStr(Cloud_Attenuation);
+//      trbCloud.SetTick(Cloud_Attenuation);
 
       simMgrClient.SubEnviArea.isVisible := False;
     end;
@@ -11010,8 +10993,8 @@ begin
         t := SecondToTime(Period_of_Twilight);
         lblEnviCtrlPeriodTwilight.Caption := FormatDateTime('hh : nn : ss', t);
         }
-      trbRainRate.Position := Rain_Rate;
-      trbCloud.Position := Cloud_Attenuation;
+//      trbRainRate.Position := Rain_Rate;
+//      trbCloud.Position := Cloud_Attenuation;
 
       edtBarometricPressure.Text := FormatFloat('000.0', Barometric_Pressure);
       edtAirTemp.Text := FormatFloat('00.0', Air_Temperature);
@@ -11037,9 +11020,9 @@ begin
       edtSubSurfaceDuctUp.Text := FloatToStr(Upper_Limit_Sub_Duct_Depth);
       edtSubSurfaceDuctLow.Text := FloatToStr(Lower_Limit_Sub_Duct_Depth);
 
-      trbSea.SetTick(Sea_State);
-      edtSea.Text := IntToStr(Sea_State);
-      trbSea.Position := Sea_State;
+//      trbSea.SetTick(Sea_State);
+//      edtSea.Text := IntToStr(Sea_State);
+//      trbSea.Position := Sea_State;
 
       trbBottomLost.SetTick(Bottomloss_Coefficient);
       edtBottomLost.Text := IntToStr(Bottomloss_Coefficient);
@@ -11049,11 +11032,11 @@ begin
       edtAvgOceanDepth.Text := FloatToStr(Ave_Ocean_Depth);
       edtShadowZone.Text := FloatToStr(Shadow_Zone_Trans_Loss);
 
-      edtRainRate.Text := IntToStr(Rain_Rate);
-      trbRainRate.SetTick(Rain_Rate);
+//      edtRainRate.Text := IntToStr(Rain_Rate);
+//      trbRainRate.SetTick(Rain_Rate);
 
-      edtCloud.Text := IntToStr(Cloud_Attenuation);
-      trbCloud.SetTick(Cloud_Attenuation);
+//      edtCloud.Text := IntToStr(Cloud_Attenuation);
+//      trbCloud.SetTick(Cloud_Attenuation);
 
       //draw area sub envi
       simMgrClient.SubEnviArea.X1 := X_Position_1;

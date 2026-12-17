@@ -579,9 +579,9 @@ begin
     E_Period_of_Twilight              : ;
     E_Rain_Rate                       :
                                       begin
-                                        frmToteDisplay.edtRainRate.Text := FormatFloat('0.00', Value);
+//                                        frmToteDisplay.edtRainRate.Text := FormatFloat('0.00', Value);
                                         frmToteDisplay.lblAttenuationFactorsRain.Caption := FormatFloat('0.00', Value);
-                                        frmToteDisplay.trbRainRate.Position := Round(Value);
+//                                        frmToteDisplay.trbRainRate.Position := Round(Value);
 
                                         case Round(Value) of
                                             0 : frmToteDisplay.lblAttenuationFactorsRain.Caption     := 'Sunny';
@@ -596,8 +596,8 @@ begin
                                       end;
     E_Cloud_Attenuation               :
                                       begin
-                                        frmToteDisplay.edtCloud.Text := FormatFloat('0.00', Value);
-                                        frmToteDisplay.trbCloud.Position := Round(Value);
+//                                        frmToteDisplay.edtCloud.Text := FormatFloat('0.00', Value);
+//                                        frmToteDisplay.trbCloud.Position := Round(Value);
 
                                         case Round(Value) of
                                           0 : frmToteDisplay.lblCloudAttenuation.Caption     := 'No Fog';
@@ -608,8 +608,8 @@ begin
                                       end;
     E_Sea_State                       :
                                       begin
-                                        frmToteDisplay.edtSea.Text := FormatFloat('0.00', Value);
-                                        frmToteDisplay.trbSea.Position := Round(Value);
+//                                        frmToteDisplay.edtSea.Text := FormatFloat('0.00', Value);
+//                                        frmToteDisplay.trbSea.Position := Round(Value);
 
                                         case Round(Value) of
                                           0 : frmToteDisplay.lblSeaState.Caption    := 'Calm (glassy)';
