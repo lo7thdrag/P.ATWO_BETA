@@ -1,0 +1,103 @@
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.LoadScenarioID] Load Peta
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.LoadScenarioID] D:\Map\GST_GAME\AOTC\\.gst
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.FNetServerOnClientConnect] 192.168.0.107: _ONLINE_ 
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Cubicle Assignment
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netSend_CubicleAssignInfo] Cubicle Count : 0
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Synch Game Ctrl Info
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Synch Missed Packet
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.FNetServerOnClientDisConnect] 192.168.0.107: _OFFLINE_ 
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.FNetServerOnClientConnect] 192.168.0.107: _ONLINE_ 
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Cubicle Assignment
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netSend_CubicleAssignInfo] Cubicle Count : 0
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Synch Game Ctrl Info
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Synch Missed Packet
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.FNetServerOnClientDisConnect] 192.168.0.107: _OFFLINE_ 
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.FNetServerOnClientConnect] 192.168.0.107: _ONLINE_ 
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Cubicle Assignment
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netSend_CubicleAssignInfo] Cubicle Count : 0
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Synch Game Ctrl Info
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Synch Missed Packet
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.FNetServerOnClientDisConnect] 192.168.0.107: _OFFLINE_ 
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.FNetServerOnClientConnect] 192.168.0.107: _ONLINE_ 
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Cubicle Assignment
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netSend_CubicleAssignInfo] Cubicle Count : 0
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Synch Game Ctrl Info
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Synch Missed Packet
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.FNetServerOnClientDisConnect] 192.168.0.107: _OFFLINE_ 
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.FNetServerOnClientConnect] 192.168.0.107: _ONLINE_ 
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Cubicle Assignment
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netSend_CubicleAssignInfo] Cubicle Count : 0
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Synch Game Ctrl Info
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Synch Missed Packet
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.FNetServerOnClientDisConnect] 192.168.0.107: _OFFLINE_ 
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.FNetServerOnClientConnect] 192.168.0.107: _ONLINE_ 
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Cubicle Assignment
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netSend_CubicleAssignInfo] Cubicle Count : 0
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Synch Game Ctrl Info
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Synch Missed Packet
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.FNetServerOnClientDisConnect] 192.168.0.107: _OFFLINE_ 
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.FNetServerOnClientConnect] 192.168.0.107: _ONLINE_ 
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Cubicle Assignment
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netSend_CubicleAssignInfo] Cubicle Count : 0
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Synch Game Ctrl Info
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Synch Missed Packet
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.FNetServerOnClientDisConnect] 192.168.0.107: _OFFLINE_ 
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.FNetServerOnClientConnect] 192.168.0.107: _ONLINE_ 
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Cubicle Assignment
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netSend_CubicleAssignInfo] Cubicle Count : 0
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Synch Game Ctrl Info
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Synch Missed Packet
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.FNetServerOnClientDisConnect] 192.168.0.107: _OFFLINE_ 
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.FNetServerOnClientConnect] 192.168.0.107: _ONLINE_ 
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Cubicle Assignment
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netSend_CubicleAssignInfo] Cubicle Count : 0
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Synch Game Ctrl Info
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.netRecv_TCPRequest] 192.168.0.107: CPID_TCP_REQUEST                  :  Synch Missed Packet
+-------------------------------------------------
+<30 Dec 1899 00:00:00> [TSimMgr_Server.FNetServerOnClientDisConnect] 192.168.0.107: _OFFLINE_ 
