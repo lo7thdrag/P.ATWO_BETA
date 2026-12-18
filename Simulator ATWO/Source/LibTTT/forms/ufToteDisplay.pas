@@ -382,9 +382,8 @@ type
     Panel28: TPanel;
     Panel90: TPanel;
     gbPlatformStatus: TPanel;
-    pnlHeaderPlatformStatus: TPanel;
+    pnlPlatformStatusHeader: TPanel;
     pnlPlatformLeft: TPanel;
-    tvEmbarkedPlatforms: TTreeView;
     pnlPlatforms: TPanel;
     btSelectHookedPlatform: TButton;
     btHookSelectedPlatform: TButton;
@@ -428,7 +427,6 @@ type
     Label78: TLabel;
     pnlPlatSystemState: TPanel;
     Label80: TLabel;
-    pnlPlatEmbarked: TPanel;
     Label75: TLabel;
     Panel61: TPanel;
     Label132: TLabel;
@@ -444,7 +442,6 @@ type
     lvSystemState: TListView;
     lvPlatforms: TListView;
     Panel13: TPanel;
-    Label79: TLabel;
     lvWeaponEngagement: TListView;
     lvPlatformRemovalSum: TListView;
     lvEnviroArea: TListView;
@@ -463,7 +460,6 @@ type
     btSetTimeApply: TButton;
     btnSetXML: TButton;
     btnGetXML: TButton;
-    Image1: TImage;
     pmWeapon: TPopupMenu;
     pmCountermeasure: TPopupMenu;
     pmState: TPopupMenu;
@@ -637,11 +633,6 @@ type
     Label17: TLabel;
     lbl5: TLabel;
     lbl6: TLabel;
-    btnembarkasi: TButton;
-    Panel76: TPanel;
-    Panel77: TPanel;
-    Panel79: TPanel;
-    ListView1: TListView;
     gbEventSummary: TPanel;
     pnl_test2: TPanel;
     pnl_test3: TPanel;
@@ -766,7 +757,6 @@ type
     Label69: TLabel;
     Label93: TLabel;
     pnlSparatorVer1: TPanel;
-    edtEmbarkQuantity: TEdit;
     pnlHeaderTransportStatus: TPanel;
     pnlTransportRight: TPanel;
     pnlInfoKapal: TPanel;
@@ -1255,21 +1245,23 @@ type
     imgECSunny: TImage;
     imgECLightRain: TImage;
     imgECHeavyRain: TImage;
-    img4: TImage;
-    img5: TImage;
-    img6: TImage;
-    img7: TImage;
-    img8: TImage;
-    img9: TImage;
-    img10: TImage;
-    img11: TImage;
-    img12: TImage;
-    img13: TImage;
-    img14: TImage;
-    img15: TImage;
+    imgECNoFog: TImage;
+    imgECSlightlyFoggy: TImage;
+    imgECVeryFoggy: TImage;
+    imgECFoggy: TImage;
+    imgECCalmGlassy: TImage;
+    imgECCalmRippled: TImage;
+    imgECSmoothWavelets: TImage;
+    imgECSlight: TImage;
+    imgECModerate: TImage;
+    imgECRough: TImage;
+    imgECVeryRough: TImage;
+    imgECHigh: TImage;
     pnlECSparator: TPanel;
     pnlESSparator: TPanel;
     pnl1: TPanel;
+    pnlPSSparator: TPanel;
+    pnlPlatformStatusFooter: TPanel;
     // pnlRightUp: TPanel;
     // pnlRightBottom: TPanel;
     procedure btnPlatformStatusClick(sender: TObject);
@@ -1595,6 +1587,15 @@ type
     procedure edtAtmRefractExit(Sender: TObject);
     procedure edtAtmRefractKeyPress(Sender: TObject; var Key: Char);
     procedure edtAtmosphereRefacChange(Sender: TObject);
+
+    procedure RainRateMouseEnter(Sender: TObject);
+    procedure RainRateMouseLeave(Sender: TObject);
+
+    procedure CloudRateMouseEnter(Sender: TObject);
+    procedure CloudRateMouseLeave(Sender: TObject);
+
+    procedure SeaStateRateMouseEnter(Sender: TObject);
+    procedure SeaStateRateMouseLeave(Sender: TObject);
     {$ENDREGION}
 
 
@@ -3187,12 +3188,12 @@ end;
 
 procedure TfrmToteDisplay.Setreadyingtime1Click(Sender: TObject);
 begin
-  if Assigned(tvEmbarkedPlatforms.Selected) then
-  begin
-    tvEmbarkedPlatforms.ReadOnly := false;
-    tvEmbarkedPlatforms.Selected.Focused := true;
-    tvEmbarkedPlatforms.Selected.EditText;
-  end;
+//  if Assigned(tvEmbarkedPlatforms.Selected) then
+//  begin
+//    tvEmbarkedPlatforms.ReadOnly := false;
+//    tvEmbarkedPlatforms.Selected.Focused := true;
+//    tvEmbarkedPlatforms.Selected.EditText;
+//  end;
 end;
 
 procedure TfrmToteDisplay.btnMergedTrackClick(sender: TObject);
@@ -5774,12 +5775,12 @@ end;
 
 procedure TfrmToteDisplay.showEmbarkQuantity(sender : TObject);
 begin
-  if tvEmbarkedPlatforms.Selected = nil then
-    Exit;
-
-  tvEmbarkedPlatforms.ReadOnly := false;
-  tvEmbarkedPlatforms.Selected.Focused := true;
-  tvEmbarkedPlatforms.Selected.EditText;
+//  if tvEmbarkedPlatforms.Selected = nil then
+//    Exit;
+//
+//  tvEmbarkedPlatforms.ReadOnly := false;
+//  tvEmbarkedPlatforms.Selected.Focused := true;
+//  tvEmbarkedPlatforms.Selected.EditText;
   {
   edtEmbarkQuantity.Enabled := true;
   edtEmbarkQuantity.Visible := true;
@@ -6771,41 +6772,41 @@ var
   time : TDateTime;
   hour , min, sec, mSec : Word;
 begin
-  embarkNode := Node.Parent;
-
-  if not Assigned(ToteSelectedPlatform) then
-    Exit;
-
-  if ContainsStr(S, 'Available') then
-  begin
-    value := AnsiRightStr(S, 2);
-    TryStrToInt(value, iValue);
-
-    SimMgrClient.netSend_CmdSetQuantity(ToteSelectedPlatform.InstanceIndex,
-        TT3EmbarkedVehicle(embarkNode.Data).EmbarkedVehicle.Hosted_Vehicle_Index,
-        CORD_ID_QUANTITY, CORD_TYPE_EMBARK, iValue);
-  end
-  else if ContainsStr(S, 'Ready') then
-  begin
-    startTag := '[';
-    endTag   := ']';
-    startPos := Pos(startTag, S) + 1;
-    endPos := Pos(endTag, S);
-
-    value := Copy(S, startPos, endPos - startPos);
-    time := StrToDateTime(value);
-    DecodeTime(time, hour , min, sec, mSec);
-
-    iValue := sec;
-    iValue := iValue + (min * 60);
-    iValue := iValue + (hour * 3600);
-
-    SimMgrClient.netSend_CmdSetQuantity(ToteSelectedPlatform.InstanceIndex,
-        TT3EmbarkedVehicle(embarkNode.Data).EmbarkedVehicle.Hosted_Vehicle_Index,
-        CORD_ID_READYING_TIME, CORD_TYPE_EMBARK, iValue);
-  end;
-
-  tvEmbarkedPlatforms.ReadOnly := true;
+//  embarkNode := Node.Parent;
+//
+//  if not Assigned(ToteSelectedPlatform) then
+//    Exit;
+//
+//  if ContainsStr(S, 'Available') then
+//  begin
+//    value := AnsiRightStr(S, 2);
+//    TryStrToInt(value, iValue);
+//
+//    SimMgrClient.netSend_CmdSetQuantity(ToteSelectedPlatform.InstanceIndex,
+//        TT3EmbarkedVehicle(embarkNode.Data).EmbarkedVehicle.Hosted_Vehicle_Index,
+//        CORD_ID_QUANTITY, CORD_TYPE_EMBARK, iValue);
+//  end
+//  else if ContainsStr(S, 'Ready') then
+//  begin
+//    startTag := '[';
+//    endTag   := ']';
+//    startPos := Pos(startTag, S) + 1;
+//    endPos := Pos(endTag, S);
+//
+//    value := Copy(S, startPos, endPos - startPos);
+//    time := StrToDateTime(value);
+//    DecodeTime(time, hour , min, sec, mSec);
+//
+//    iValue := sec;
+//    iValue := iValue + (min * 60);
+//    iValue := iValue + (hour * 3600);
+//
+//    SimMgrClient.netSend_CmdSetQuantity(ToteSelectedPlatform.InstanceIndex,
+//        TT3EmbarkedVehicle(embarkNode.Data).EmbarkedVehicle.Hosted_Vehicle_Index,
+//        CORD_ID_READYING_TIME, CORD_TYPE_EMBARK, iValue);
+//  end;
+//
+//  tvEmbarkedPlatforms.ReadOnly := true;
 end;
 
 procedure TfrmToteDisplay.tvEmbarkedPlatformsMouseDown(sender: TObject;
@@ -6816,37 +6817,37 @@ var
   hoverNode: TTreeNode;
 begin
 
-  if CategoryPanelStatusOp.Enabled then
-  begin
-    if tvEmbarkedPlatforms.Selected = nil then
-      Exit;
-
-    GetCursorPos(pos);
-    if (Button = mbRight) then
-    begin
-      hoverNode := tvEmbarkedPlatforms.GetNodeAt(X, Y) ;
-      if Assigned(hoverNode) then begin
-
-        if hoverNode.StateIndex = 0 then begin
-          pmEmbarked.Items[0].Enabled := false;
-          pmEmbarked.Items[1].Enabled := true;
-        end;
-
-        if hoverNode.StateIndex = 1 then begin
-          pmEmbarked.Items[0].Enabled := true;
-          pmEmbarked.Items[1].Enabled := false;
-        end;
-
-        if (hoverNode.StateIndex = 2) or (hoverNode.StateIndex = 3) then begin
-          pmEmbarked.Items[0].Enabled := false;
-          pmEmbarked.Items[1].Enabled := true;
-        end;
-
-        pmEmbarked.Popup(pos.X, pos.Y);
-      end;
-
-    end;
-  end;
+//  if CategoryPanelStatusOp.Enabled then
+//  begin
+//    if tvEmbarkedPlatforms.Selected = nil then
+//      Exit;
+//
+//    GetCursorPos(pos);
+//    if (Button = mbRight) then
+//    begin
+//      hoverNode := tvEmbarkedPlatforms.GetNodeAt(X, Y) ;
+//      if Assigned(hoverNode) then begin
+//
+//        if hoverNode.StateIndex = 0 then begin
+//          pmEmbarked.Items[0].Enabled := false;
+//          pmEmbarked.Items[1].Enabled := true;
+//        end;
+//
+//        if hoverNode.StateIndex = 1 then begin
+//          pmEmbarked.Items[0].Enabled := true;
+//          pmEmbarked.Items[1].Enabled := false;
+//        end;
+//
+//        if (hoverNode.StateIndex = 2) or (hoverNode.StateIndex = 3) then begin
+//          pmEmbarked.Items[0].Enabled := false;
+//          pmEmbarked.Items[1].Enabled := true;
+//        end;
+//
+//        pmEmbarked.Popup(pos.X, pos.Y);
+//      end;
+//
+//    end;
+//  end;
 end;
 
 procedure TfrmToteDisplay.tvSettingsClick(sender: TObject);
@@ -7767,16 +7768,16 @@ end;
 procedure TfrmToteDisplay.edtEmbarkQuantityKeyPress(Sender: TObject;
       var Key: Char);
 begin
-  if Key = #13 then
-  begin
-    SimMgrClient.netSend_CmdSetQuantity(TT3PlatformInstance(lvPlatforms.Selected.Data).InstanceIndex,
-        TT3EmbarkedVehicle(tvEmbarkedPlatforms.Selected.Data).EmbarkedVehicle.Hosted_Vehicle_Index,
-        CORD_ID_QUANTITY, CORD_TYPE_EMBARK, StrToInt(edtEmbarkQuantity.Text));
-
-    lvPlatforms.Selected.Focused := true;
-    lvPlatformsSelectItem(lvPlatforms, lvPlatforms.Selected, True);
-    edtEmbarkQuantity.Visible := false;
-  end;
+//  if Key = #13 then
+//  begin
+//    SimMgrClient.netSend_CmdSetQuantity(TT3PlatformInstance(lvPlatforms.Selected.Data).InstanceIndex,
+//        TT3EmbarkedVehicle(tvEmbarkedPlatforms.Selected.Data).EmbarkedVehicle.Hosted_Vehicle_Index,
+//        CORD_ID_QUANTITY, CORD_TYPE_EMBARK, StrToInt(edtEmbarkQuantity.Text));
+//
+//    lvPlatforms.Selected.Focused := true;
+//    lvPlatformsSelectItem(lvPlatforms, lvPlatforms.Selected, True);
+//    edtEmbarkQuantity.Visible := false;
+//  end;
 end;
 
 procedure TfrmToteDisplay.edtExsportKeyPress(Sender: TObject; var Key: Char);
@@ -8994,6 +8995,180 @@ begin
 
   rec.OrderDL := odlBand;
   simMgrClient.netSend_Cmd_DataLink(rec);
+end;
+
+procedure TfrmToteDisplay.SeaStateRateMouseEnter(Sender: TObject);
+begin
+  if TImage(Sender).Name = 'imgECCalmGlassy' then
+  begin
+//    if LastButton <> 1 then
+       imgECCalmGlassy.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECCalmGlassy_Select.png') ;
+  end
+  else if TImage(Sender).Name = 'imgECCalmRippled' then
+  begin
+//    if LastButton <> 2 then
+        imgECCalmRippled.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECCalmRippled_Select.png') ;
+  end
+  else if TImage(Sender).Name = 'imgECSmoothWavelets' then
+  begin
+//    if LastButton <> 3 then
+        imgECSmoothWavelets.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECSmoothWavelets_Select.png') ;
+   end
+  else if TImage(Sender).Name = 'imgECSlight' then
+  begin
+//    if LastButton <> 3 then
+        imgECSlight.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECSlight_Select.png') ;
+   end
+  else if TImage(Sender).Name = 'imgECModerate' then
+  begin
+//    if LastButton <> 3 then
+        imgECModerate.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECModerate_Select.png') ;
+   end
+  else if TImage(Sender).Name = 'imgECRough' then
+  begin
+//    if LastButton <> 3 then
+        imgECRough.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECRough_Select.png') ;
+   end
+  else if TImage(Sender).Name = 'imgECVeryRough' then
+  begin
+//    if LastButton <> 3 then
+        imgECVeryRough.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECVeryRough_Select.png') ;
+   end
+  else if TImage(Sender).Name = 'imgECHigh' then
+  begin
+//    if LastButton <> 3 then
+        imgECHigh.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECHigh_Select.png') ;
+   end
+end;
+
+procedure TfrmToteDisplay.SeaStateRateMouseLeave(Sender: TObject);
+begin
+  if TImage(Sender).Name = 'imgECCalmGlassy' then
+  begin
+//    if LastButton <> 1 then
+       imgECCalmGlassy.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECCalmGlassy.png')
+  end
+  else if TImage(Sender).Name = 'imgECCalmRippled' then
+  begin
+//    if LastButton <> 2 then
+       imgECCalmRippled.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECCalmRippled.png')
+  end
+  else if TImage(Sender).Name = 'imgECSmoothWavelets' then
+  begin
+//    if LastButton <> 3 then
+       imgECSmoothWavelets.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECSmoothWavelets.png')
+  end
+  else if TImage(Sender).Name = 'imgECSlight' then
+  begin
+//    if LastButton <> 3 then
+       imgECSlight.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECSlight.png')
+  end
+  else if TImage(Sender).Name = 'imgECModerate' then
+  begin
+//    if LastButton <> 3 then
+       imgECModerate.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECModerate.png')
+  end
+  else if TImage(Sender).Name = 'imgECRough' then
+  begin
+//    if LastButton <> 3 then
+       imgECRough.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECRough.png')
+  end
+  else if TImage(Sender).Name = 'imgECVeryRough' then
+  begin
+//    if LastButton <> 3 then
+       imgECVeryRough.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECVeryRough.png')
+  end
+  else if TImage(Sender).Name = 'imgECHigh' then
+  begin
+//    if LastButton <> 3 then
+       imgECHigh.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECHigh.png')
+  end
+end;
+
+procedure TfrmToteDisplay.CloudRateMouseEnter(Sender: TObject);
+begin
+  if TImage(Sender).Name = 'imgECNoFog' then
+  begin
+//    if LastButton <> 1 then
+       imgECNoFog.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECNoFog_Select.png') ;
+  end
+  else if TImage(Sender).Name = 'imgECSlightlyFoggy' then
+  begin
+//    if LastButton <> 2 then
+        imgECSlightlyFoggy.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECSlightlyFoggy_Select.png') ;
+  end
+  else if TImage(Sender).Name = 'imgECFoggy' then
+  begin
+//    if LastButton <> 3 then
+        imgECFoggy.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECFoggy_Select.png') ;
+   end
+   else if TImage(Sender).Name = 'imgECVeryFoggy' then
+  begin
+//    if LastButton <> 3 then
+        imgECVeryFoggy.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECVeryFoggy_Select.png') ;
+   end
+end;
+
+procedure TfrmToteDisplay.CloudRateMouseLeave(Sender: TObject);
+begin
+  if TImage(Sender).Name = 'imgECNoFog' then
+  begin
+//    if LastButton <> 1 then
+       imgECNoFog.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECNoFog.png')
+  end
+  else if TImage(Sender).Name = 'imgECSlightlyFoggy' then
+  begin
+//    if LastButton <> 2 then
+       imgECSlightlyFoggy.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECSlightlyFoggy.png')
+  end
+  else if TImage(Sender).Name = 'imgECFoggy' then
+  begin
+//    if LastButton <> 3 then
+       imgECFoggy.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECFoggy.png')
+  end
+  else if TImage(Sender).Name = 'imgECVeryFoggy' then
+  begin
+//    if LastButton <> 3 then
+       imgECVeryFoggy.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECVeryFoggy.png')
+  end
+end;
+
+procedure TfrmToteDisplay.RainRateMouseLeave(Sender: TObject);
+begin
+  if TImage(Sender).Name = 'imgECSunny' then
+  begin
+//    if LastButton <> 1 then
+      imgECSunny.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECSunny.png')
+  end
+  else if TImage(Sender).Name = 'imgECLightRain' then
+  begin
+//    if LastButton <> 2 then
+      imgECLightRain.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECLightRain.png')
+  end
+  else if TImage(Sender).Name = 'imgECHeavyRain' then
+  begin
+//    if LastButton <> 3 then
+      imgECHeavyRain.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECHeavyRain.png')
+  end
+end;
+
+procedure TfrmToteDisplay.RainRateMouseEnter(Sender: TObject);
+begin
+  if TImage(Sender).Name = 'imgECSunny' then
+  begin
+//      if LastButton <> 1 then
+      imgECSunny.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECSunny_Select.png') ;
+  end
+  else if TImage(Sender).Name = 'imgECLightRain' then
+   begin
+  //      if LastButton <> 2 then
+        imgECLightRain.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECLightRain_Select.png') ;
+   end
+  else if TImage(Sender).Name = 'imgECHeavyRain' then
+   begin
+  //      if LastButton <> 3 then
+        imgECHeavyRain.Picture.LoadFromFile('ATWOdata\Dynamic Image\Image Interface\Tote\Envi\imgECHeavyRain_Select.png') ;
+   end
 end;
 
 procedure TfrmToteDisplay.Inactive1Click(Sender: TObject);
@@ -10967,64 +11142,64 @@ var
   str : string;
 begin
   { update informasi timer pada tree embarked platform }
-  if tvEmbarkedPlatforms.Items.Count <= 0 then exit;
-  if not (Sender is TT3EmbarkedVehicle) then exit;
-
-  node := GetItemByObjectData(tvEmbarkedPlatforms.Items.Item[0],Sender);
-  if not Assigned(node) then exit;
-
-  embarked := TT3EmbarkedVehicle(Sender);
-  if embarked.getQueueCount  <= 0 then exit;
-
-  for I := 0 to embarked.getQueueCount - 1 do begin
-    queueEmb := embarked.getQueueItem(i);
-
-    if queueEmb = nil then Continue;
-    if queueEmb.HasLaunch then Continue;
-
-    if queueEmb.ReadyToLaunch then begin
-      cntStr := '';
-
-      //untuk launch embark platform setelah selesai countdown
-      recLaunch.QueueNum  := queueEmb.QueueNumber;
-      recLaunch.SessionID := simMgrClient.SessionID;
-      recLaunch.ParentPlatformID := TT3PlatformInstance(embarked.Parent).InstanceIndex;
-      recLaunch.EmbarkPlatformID := queueEmb.InstanceIndexEmbark;
-      recLaunch.Hosted_Index     := 0;
-      recLaunch.Quantity         := 0;
-      StrToChar('', recLaunch.LaunchName);
-      StrToChar(queueEmb.TrackID, recLaunch.TrackIdent);
-      recLaunch.InitSpeed        := 0;
-      recLaunch.InitCourse       := 0;
-      recLaunch.InitAltitude     := 0;
-      recLaunch.InitX            := embarked.Parent.getPositionX;
-      recLaunch.InitY            := embarked.Parent.getPositionY;
-      recLaunch.InitZ            := embarked.Parent.getPositionZ;
-      recLaunch.GrpID            := simMgrClient.FMyCubGroup.FData.Group_Index;
-
-      recLaunch.OrderID := CORD_ID_LAUNCH;
-      simMgrClient.netSend_CmdLaunch_Embark(recLaunch);
-
-      case queueEmb.ReadyToLaunch of
-        True : str := 'True';
-        False : str := 'False';
-      end;
-
-      queueEmb.HasLaunch := True;
-
-      simMgrClient.Log('TfrmToteDisplay.onEmbarkedTimer',
-        'Tote Send Launch platform : ' + queueEmb.TrackID + ' ReadyToLaunch : ' + str);
-
-      continue;
-    end;
-
-    cntStr := cntStr + '[' + SecondToTimeString(Round(queueEmb.ReadyingTime)) + ']';
-
-    if i <> embarked.getQueueCount - 1 then
-      cntStr := cntStr + ',';
-  end;
-
-  node.Text := embarked.EmbarkedIdentifier + ' ' + cntStr;
+//  if tvEmbarkedPlatforms.Items.Count <= 0 then exit;
+//  if not (Sender is TT3EmbarkedVehicle) then exit;
+//
+//  node := GetItemByObjectData(tvEmbarkedPlatforms.Items.Item[0],Sender);
+//  if not Assigned(node) then exit;
+//
+//  embarked := TT3EmbarkedVehicle(Sender);
+//  if embarked.getQueueCount  <= 0 then exit;
+//
+//  for I := 0 to embarked.getQueueCount - 1 do begin
+//    queueEmb := embarked.getQueueItem(i);
+//
+//    if queueEmb = nil then Continue;
+//    if queueEmb.HasLaunch then Continue;
+//
+//    if queueEmb.ReadyToLaunch then begin
+//      cntStr := '';
+//
+//      //untuk launch embark platform setelah selesai countdown
+//      recLaunch.QueueNum  := queueEmb.QueueNumber;
+//      recLaunch.SessionID := simMgrClient.SessionID;
+//      recLaunch.ParentPlatformID := TT3PlatformInstance(embarked.Parent).InstanceIndex;
+//      recLaunch.EmbarkPlatformID := queueEmb.InstanceIndexEmbark;
+//      recLaunch.Hosted_Index     := 0;
+//      recLaunch.Quantity         := 0;
+//      StrToChar('', recLaunch.LaunchName);
+//      StrToChar(queueEmb.TrackID, recLaunch.TrackIdent);
+//      recLaunch.InitSpeed        := 0;
+//      recLaunch.InitCourse       := 0;
+//      recLaunch.InitAltitude     := 0;
+//      recLaunch.InitX            := embarked.Parent.getPositionX;
+//      recLaunch.InitY            := embarked.Parent.getPositionY;
+//      recLaunch.InitZ            := embarked.Parent.getPositionZ;
+//      recLaunch.GrpID            := simMgrClient.FMyCubGroup.FData.Group_Index;
+//
+//      recLaunch.OrderID := CORD_ID_LAUNCH;
+//      simMgrClient.netSend_CmdLaunch_Embark(recLaunch);
+//
+//      case queueEmb.ReadyToLaunch of
+//        True : str := 'True';
+//        False : str := 'False';
+//      end;
+//
+//      queueEmb.HasLaunch := True;
+//
+//      simMgrClient.Log('TfrmToteDisplay.onEmbarkedTimer',
+//        'Tote Send Launch platform : ' + queueEmb.TrackID + ' ReadyToLaunch : ' + str);
+//
+//      continue;
+//    end;
+//
+//    cntStr := cntStr + '[' + SecondToTimeString(Round(queueEmb.ReadyingTime)) + ']';
+//
+//    if i <> embarked.getQueueCount - 1 then
+//      cntStr := cntStr + ',';
+//  end;
+//
+//  node.Text := embarked.EmbarkedIdentifier + ' ' + cntStr;
 
 end;
 
@@ -11038,69 +11213,69 @@ var
   r : TRecCmd_Embark_Landing;
 begin
   { update informasi timer pada tree embarked platform }
-  if tvEmbarkedPlatforms.Items.Count <= 0 then exit;
-  if not (Sender is TT3EmbarkedVehicle) then exit;
-
-  node := GetItemByObjectData(tvEmbarkedPlatforms.Items.Item[0],Sender);
-
-  if not Assigned(node) then exit;
-
-  if not node.HasChildren then Exit;
-
-  node := node.Item[1];
-
-  if not Assigned(node) then exit;
-
-  embarked := TT3EmbarkedVehicle(Sender);
-
-  if embarked.getQueueLandCount  <= 0 then exit;
-
-  for I := 0 to embarked.getQueueLandCount - 1 do begin
-    queueEmb := embarked.getQueueLandItem(i);
-
-    if queueEmb = nil then Continue;
-    if queueEmb.HasLaunch then Continue;
-
-    if queueEmb.ReadyToLaunch then begin
-      cntStr := '';
-
-      r.ParentPlatformID := TT3Vehicle(embarked.Parent).InstanceIndex;
-      r.EmbarkPlatformID := 0;
-      r.OrderID := CORD_FINISH_READYING;
-      r.IndexEmbark := embarked.IndexEmbark;
-      r.IndexLanding := queueEmb.QueueNumber;
-      r.InitSpeed := 0;
-      r.InitCourse := 0;
-      r.InitAltitude := 0;
-
-      simMgrClient.netSend_Cmd_Embark_Land(r);
-
-      queueEmb.HasLaunch := True;
-//      embarked.removeQueueLandItem(queueEmb);
-//      embarked.Quantity := embarked.Quantity + 1;
-
-      continue;
-    end;
-
-    if (i <> embarked.getQueueLandCount - 1) and (cntStr <> '') then
-      cntStr := cntStr + ',';
-
-    cntStr :=  cntStr + '[' + SecondToTimeString(Round(queueEmb.ReadyingTime)) + ']';
-
-  end;
-
-
-//  if embarked.Readying <= 0 then
-//  begin
-//    if embarked.TempReadying <> -1 then
-//      cntStr := cntStr + '[' + SecondToTimeString(Round(embarked.TempReadying)) + ']'
-//    else
-//      cntStr := cntStr + '[' + SecondToTimeString(0) + ']'
-//  end
-//  else
-//    cntStr := cntStr + '[' + SecondToTimeString(Round(embarked.Readying)) + ']';
-
-  node.Text := 'Readying : ' + cntStr;
+//  if tvEmbarkedPlatforms.Items.Count <= 0 then exit;
+//  if not (Sender is TT3EmbarkedVehicle) then exit;
+//
+//  node := GetItemByObjectData(tvEmbarkedPlatforms.Items.Item[0],Sender);
+//
+//  if not Assigned(node) then exit;
+//
+//  if not node.HasChildren then Exit;
+//
+//  node := node.Item[1];
+//
+//  if not Assigned(node) then exit;
+//
+//  embarked := TT3EmbarkedVehicle(Sender);
+//
+//  if embarked.getQueueLandCount  <= 0 then exit;
+//
+//  for I := 0 to embarked.getQueueLandCount - 1 do begin
+//    queueEmb := embarked.getQueueLandItem(i);
+//
+//    if queueEmb = nil then Continue;
+//    if queueEmb.HasLaunch then Continue;
+//
+//    if queueEmb.ReadyToLaunch then begin
+//      cntStr := '';
+//
+//      r.ParentPlatformID := TT3Vehicle(embarked.Parent).InstanceIndex;
+//      r.EmbarkPlatformID := 0;
+//      r.OrderID := CORD_FINISH_READYING;
+//      r.IndexEmbark := embarked.IndexEmbark;
+//      r.IndexLanding := queueEmb.QueueNumber;
+//      r.InitSpeed := 0;
+//      r.InitCourse := 0;
+//      r.InitAltitude := 0;
+//
+//      simMgrClient.netSend_Cmd_Embark_Land(r);
+//
+//      queueEmb.HasLaunch := True;
+////      embarked.removeQueueLandItem(queueEmb);
+////      embarked.Quantity := embarked.Quantity + 1;
+//
+//      continue;
+//    end;
+//
+//    if (i <> embarked.getQueueLandCount - 1) and (cntStr <> '') then
+//      cntStr := cntStr + ',';
+//
+//    cntStr :=  cntStr + '[' + SecondToTimeString(Round(queueEmb.ReadyingTime)) + ']';
+//
+//  end;
+//
+//
+////  if embarked.Readying <= 0 then
+////  begin
+////    if embarked.TempReadying <> -1 then
+////      cntStr := cntStr + '[' + SecondToTimeString(Round(embarked.TempReadying)) + ']'
+////    else
+////      cntStr := cntStr + '[' + SecondToTimeString(0) + ']'
+////  end
+////  else
+////    cntStr := cntStr + '[' + SecondToTimeString(Round(embarked.Readying)) + ']';
+//
+//  node.Text := 'Readying : ' + cntStr;
 end;
 
 procedure TfrmToteDisplay.onEmbarkedUpdateState(Sender: TObject);
@@ -11113,75 +11288,75 @@ var
   cntStr : string;
 begin
   { update state readying, launch alert di treeview item }
-  if tvEmbarkedPlatforms.Items.Count <= 0 then exit;
-  if not (Sender is TT3EmbarkedVehicle) then exit;
-
-  node := GetItemByObjectData(tvEmbarkedPlatforms.Items.Item[0],Sender);
-  if not Assigned(node) then exit;
-
-  embarked := TT3EmbarkedVehicle(Sender);
-
-  if embarked.getQueueCount  <= 0 then
-    node.Text := embarked.EmbarkedIdentifier
-  else
-  begin
-    for I := 0 to embarked.getQueueCount - 1 do begin
-      queueEmb := embarked.getQueueItem(i);
-
-      if queueEmb = nil then Continue;
-      if queueEmb.HasLaunch then Continue;
-
-      if queueEmb.ReadyToLaunch then begin
-        cntStr := '';
-        continue;
-      end;
-
-      cntStr := cntStr + '[' + SecondToTimeString(Round(queueEmb.ReadyingTime)) + ']';
-
-      if i <> embarked.getQueueCount - 1 then
-        cntStr := cntStr + ',';
-    end;
-
-    node.Text := embarked.EmbarkedIdentifier + ' ' + cntStr;
-  end;
-
-  if node.HasChildren then begin
-    child := node.getFirstChild;
-
-    while child <> nil do begin
-
-      case child.StateIndex of
-        // Quantity
-        1 : child.Text := 'Available : ' + IntToStr(embarked.Quantity) ;
-        // Readying
-        2 :
-          begin
-            if embarked.getQueueLandCount <= 0 then
-              str := 'Readying : '+ SecondToTimeString(Round(0))
-            else
-            begin
-              if embarked.getQueueLandCount  <= 0 then exit;
-              for j := 0 to embarked.getQueueLandCount - 1 do begin
-                queueEmb := embarked.getQueueLandItem(j);
-
-                countstr := countstr + '[' + SecondToTimeString(Round(queueEmb.ReadyingTime)) + ']';
-
-                if j <> embarked.getQueueLandCount - 1 then
-                  countstr := countstr + ',';
-              end;
-
-              str := 'Readying : '+ countstr;
-            end;
-
-            child.Text := str;
-          end;
-        // Launch alert
-        3 : child.Text := 'Launch Alert : ' + IntToStr(embarked.LaunchAlert) ;
-      end;
-
-      child := child.getNextSibling;
-    end;
-  end;
+//  if tvEmbarkedPlatforms.Items.Count <= 0 then exit;
+//  if not (Sender is TT3EmbarkedVehicle) then exit;
+//
+//  node := GetItemByObjectData(tvEmbarkedPlatforms.Items.Item[0],Sender);
+//  if not Assigned(node) then exit;
+//
+//  embarked := TT3EmbarkedVehicle(Sender);
+//
+//  if embarked.getQueueCount  <= 0 then
+//    node.Text := embarked.EmbarkedIdentifier
+//  else
+//  begin
+//    for I := 0 to embarked.getQueueCount - 1 do begin
+//      queueEmb := embarked.getQueueItem(i);
+//
+//      if queueEmb = nil then Continue;
+//      if queueEmb.HasLaunch then Continue;
+//
+//      if queueEmb.ReadyToLaunch then begin
+//        cntStr := '';
+//        continue;
+//      end;
+//
+//      cntStr := cntStr + '[' + SecondToTimeString(Round(queueEmb.ReadyingTime)) + ']';
+//
+//      if i <> embarked.getQueueCount - 1 then
+//        cntStr := cntStr + ',';
+//    end;
+//
+//    node.Text := embarked.EmbarkedIdentifier + ' ' + cntStr;
+//  end;
+//
+//  if node.HasChildren then begin
+//    child := node.getFirstChild;
+//
+//    while child <> nil do begin
+//
+//      case child.StateIndex of
+//        // Quantity
+//        1 : child.Text := 'Available : ' + IntToStr(embarked.Quantity) ;
+//        // Readying
+//        2 :
+//          begin
+//            if embarked.getQueueLandCount <= 0 then
+//              str := 'Readying : '+ SecondToTimeString(Round(0))
+//            else
+//            begin
+//              if embarked.getQueueLandCount  <= 0 then exit;
+//              for j := 0 to embarked.getQueueLandCount - 1 do begin
+//                queueEmb := embarked.getQueueLandItem(j);
+//
+//                countstr := countstr + '[' + SecondToTimeString(Round(queueEmb.ReadyingTime)) + ']';
+//
+//                if j <> embarked.getQueueLandCount - 1 then
+//                  countstr := countstr + ',';
+//              end;
+//
+//              str := 'Readying : '+ countstr;
+//            end;
+//
+//            child.Text := str;
+//          end;
+//        // Launch alert
+//        3 : child.Text := 'Launch Alert : ' + IntToStr(embarked.LaunchAlert) ;
+//      end;
+//
+//      child := child.getNextSibling;
+//    end;
+//  end;
 end;
 
 procedure TfrmToteDisplay.OnKeyPress(Sender: TObject; var Key: Char);
@@ -12891,28 +13066,28 @@ begin
     li.SubItems[0] := 'Operational';
 
   // ---- Embarked Platforms -------
-  tvEmbarkedPlatforms.Items.Clear;
-
-  if Assigned(ve.EmbarkedVehicles) then
-  begin
-    for i := 0 to ve.EmbarkedVehicles.Count - 1 do
-    begin
-      with ve do
-      begin
-        temp := TTreeNode.Create(tvEmbarkedPlatforms.Items);
-        temp.Text := (TT3EmbarkedVehicle(EmbarkedVehicles[i])
-            .EmbarkedIdentifier);
-        temp.StateIndex := 0;
-        tvEmbarkedPlatforms.Items.InsertNode(temp, nil, temp.Text,
-          TT3EmbarkedVehicle(EmbarkedVehicles[i]));
-        temp := FindText(tvEmbarkedPlatforms,
-          TT3EmbarkedVehicle(EmbarkedVehicles[i]).EmbarkedIdentifier);
-        tvEmbarkedPlatforms.Items.AddChildFirst(temp,
-          'Quantity : ' + IntToStr(TT3EmbarkedVehicle(EmbarkedVehicles[i]).Quantity));
-        tvEmbarkedPlatforms.Items.AddChild(temp, 'Readying Time : ' + '2');
-      end;
-    end;
-  end;
+//  tvEmbarkedPlatforms.Items.Clear;
+//
+//  if Assigned(ve.EmbarkedVehicles) then
+//  begin
+//    for i := 0 to ve.EmbarkedVehicles.Count - 1 do
+//    begin
+//      with ve do
+//      begin
+//        temp := TTreeNode.Create(tvEmbarkedPlatforms.Items);
+//        temp.Text := (TT3EmbarkedVehicle(EmbarkedVehicles[i])
+//            .EmbarkedIdentifier);
+//        temp.StateIndex := 0;
+//        tvEmbarkedPlatforms.Items.InsertNode(temp, nil, temp.Text,
+//          TT3EmbarkedVehicle(EmbarkedVehicles[i]));
+//        temp := FindText(tvEmbarkedPlatforms,
+//          TT3EmbarkedVehicle(EmbarkedVehicles[i]).EmbarkedIdentifier);
+//        tvEmbarkedPlatforms.Items.AddChildFirst(temp,
+//          'Quantity : ' + IntToStr(TT3EmbarkedVehicle(EmbarkedVehicles[i]).Quantity));
+//        tvEmbarkedPlatforms.Items.AddChild(temp, 'Readying Time : ' + '2');
+//      end;
+//    end;
+//  end;
 
   //UpdateDevicesState(sender, dmgType);
 end;
@@ -13093,29 +13268,29 @@ begin
     }
 
   // embark platform
-  tvEmbarkedPlatforms.Items.Clear;
-  if Assigned(ve.EmbarkedVehicles) then
-  begin
-    for i := 0 to ve.EmbarkedVehicles.Count - 1 do
-    begin
-      with ve do
-      begin
-        temp := TTreeNode.Create(tvEmbarkedPlatforms.Items);
-        temp.Text := (TT3EmbarkedVehicle(EmbarkedVehicles[i])
-            .EmbarkedIdentifier);
-        temp.StateIndex := 0;
-        tvEmbarkedPlatforms.Items.InsertNode(temp, nil, temp.Text,
-          TT3EmbarkedVehicle(EmbarkedVehicles[i]));
-        temp := FindText(tvEmbarkedPlatforms,
-          TT3EmbarkedVehicle(EmbarkedVehicles[i]).EmbarkedIdentifier);
-        tvEmbarkedPlatforms.Items.AddChildFirst(temp,
-          'Quantity : ' + IntToStr
-            (TT3EmbarkedVehicle(EmbarkedVehicles[i]).Quantity)
-          );
-        tvEmbarkedPlatforms.Items.AddChild(temp, 'Readying Time : ' + '2');
-      end;
-    end;
-  end;
+//  tvEmbarkedPlatforms.Items.Clear;
+//  if Assigned(ve.EmbarkedVehicles) then
+//  begin
+//    for i := 0 to ve.EmbarkedVehicles.Count - 1 do
+//    begin
+//      with ve do
+//      begin
+//        temp := TTreeNode.Create(tvEmbarkedPlatforms.Items);
+//        temp.Text := (TT3EmbarkedVehicle(EmbarkedVehicles[i])
+//            .EmbarkedIdentifier);
+//        temp.StateIndex := 0;
+//        tvEmbarkedPlatforms.Items.InsertNode(temp, nil, temp.Text,
+//          TT3EmbarkedVehicle(EmbarkedVehicles[i]));
+//        temp := FindText(tvEmbarkedPlatforms,
+//          TT3EmbarkedVehicle(EmbarkedVehicles[i]).EmbarkedIdentifier);
+//        tvEmbarkedPlatforms.Items.AddChildFirst(temp,
+//          'Quantity : ' + IntToStr
+//            (TT3EmbarkedVehicle(EmbarkedVehicles[i]).Quantity)
+//          );
+//        tvEmbarkedPlatforms.Items.AddChild(temp, 'Readying Time : ' + '2');
+//      end;
+//    end;
+//  end;
 end;
 
 procedure TfrmToteDisplay.updateInfoTree(PropID: TPropsID; IntVal: integer;
@@ -13160,8 +13335,8 @@ begin
     Exit;
 
   // --  clear embarked timer event first
-  if tvEmbarkedPlatforms.Items.count > 0 then
-    unAssignedAllEmbarkedTimerEvent(tvEmbarkedPlatforms.items.Item[0]);
+//  if tvEmbarkedPlatforms.Items.count > 0 then
+//    unAssignedAllEmbarkedTimerEvent(tvEmbarkedPlatforms.items.Item[0]);
 
   UpdateSensorVehicle(sender);
   UpdateWeaponVehicle(sender);
@@ -13600,74 +13775,74 @@ var
   {countstr,} str : string;
 //  queueEmb : TQueuedEmbarkedLaunch;
 begin
-  if not(Assigned(sender)) then
-    Exit;
-
-  if not(sender is TT3Vehicle) then
-    Exit;
-
-  ve := TT3Vehicle(sender);
-
-  tvEmbarkedPlatforms.Items.Clear;
-
-  if Assigned(ve.EmbarkedVehicles) then
-  begin
-    for i := 0 to ve.EmbarkedVehicles.Count - 1 do
-    begin
-      with ve do
-      begin
-        temp := TTreeNode.Create(tvEmbarkedPlatforms.Items);
-        temp.Data := EmbarkedVehicles[i];
-        temp.Text := (TT3EmbarkedVehicle(EmbarkedVehicles[i])
-            .EmbarkedIdentifier);
-        temp.StateIndex := 0;
-        TT3EmbarkedVehicle(EmbarkedVehicles[i]).OnEmbarkedTimer := onEmbarkedTimer;
-        TT3EmbarkedVehicle(EmbarkedVehicles[i]).OnUpdateState   := onEmbarkedUpdateState;
-        TT3EmbarkedVehicle(EmbarkedVehicles[i]).OnEmbarkedReadyTimer := onEmbarkedToReadyingTime;
-
-        tvEmbarkedPlatforms.Items.InsertNode(temp, nil, temp.Text,
-          TT3EmbarkedVehicle(EmbarkedVehicles[i]));
-        temp := FindText(tvEmbarkedPlatforms,
-          TT3EmbarkedVehicle(EmbarkedVehicles[i]).EmbarkedIdentifier);
-
-        if HealthPercent < 30 then
-          stats := 'Damaged'
-        else
-          stats := 'Available';
-
-        tn := tvEmbarkedPlatforms.Items.AddChildFirst(temp,
-              stats + ' : ' + IntToStr
-              (TT3EmbarkedVehicle(EmbarkedVehicles[i]).Quantity));
-        tn.StateIndex:= 1;
-
-//        if TT3EmbarkedVehicle(EmbarkedVehicles[i]).getQueueLandCount <= 0 then
-          str := 'Readying : '+ SecondToTimeString(Round(0));
+//  if not(Assigned(sender)) then
+//    Exit;
+//
+//  if not(sender is TT3Vehicle) then
+//    Exit;
+//
+//  ve := TT3Vehicle(sender);
+//
+//  tvEmbarkedPlatforms.Items.Clear;
+//
+//  if Assigned(ve.EmbarkedVehicles) then
+//  begin
+//    for i := 0 to ve.EmbarkedVehicles.Count - 1 do
+//    begin
+//      with ve do
+//      begin
+//        temp := TTreeNode.Create(tvEmbarkedPlatforms.Items);
+//        temp.Data := EmbarkedVehicles[i];
+//        temp.Text := (TT3EmbarkedVehicle(EmbarkedVehicles[i])
+//            .EmbarkedIdentifier);
+//        temp.StateIndex := 0;
+//        TT3EmbarkedVehicle(EmbarkedVehicles[i]).OnEmbarkedTimer := onEmbarkedTimer;
+//        TT3EmbarkedVehicle(EmbarkedVehicles[i]).OnUpdateState   := onEmbarkedUpdateState;
+//        TT3EmbarkedVehicle(EmbarkedVehicles[i]).OnEmbarkedReadyTimer := onEmbarkedToReadyingTime;
+//
+//        tvEmbarkedPlatforms.Items.InsertNode(temp, nil, temp.Text,
+//          TT3EmbarkedVehicle(EmbarkedVehicles[i]));
+//        temp := FindText(tvEmbarkedPlatforms,
+//          TT3EmbarkedVehicle(EmbarkedVehicles[i]).EmbarkedIdentifier);
+//
+//        if HealthPercent < 30 then
+//          stats := 'Damaged'
 //        else
-//        begin
-//          for j := 0 to TT3EmbarkedVehicle(EmbarkedVehicles[i]).getQueueLandCount - 1 do begin
-//            queueEmb := TT3EmbarkedVehicle(EmbarkedVehicles[i]).getQueueLandItem(j);
-
-//            countstr := countstr + '[' + SecondToTimeString(Round(queueEmb.ReadyingTime)) + ']';
-
-//            if j <> TT3EmbarkedVehicle(EmbarkedVehicles[i]).getQueueLandCount - 1 then
-//              countstr := countstr + ',';
-//          end;
-
-//          str := 'Readying : '+ countstr;
-//        end;
-
-        tn := tvEmbarkedPlatforms.Items.AddChild(temp, str);
-        tn.StateIndex := 2;
-
-        tn := tvEmbarkedPlatforms.Items.AddChild(temp,
-              'Launch Alert : '+ IntToStr
-              (TT3EmbarkedVehicle(EmbarkedVehicles[i]).LaunchAlert));
-        tn.StateIndex := 3;
-      end;
-    end;
-  end;
-
-  tvEmbarkedPlatforms.FullExpand;
+//          stats := 'Available';
+//
+//        tn := tvEmbarkedPlatforms.Items.AddChildFirst(temp,
+//              stats + ' : ' + IntToStr
+//              (TT3EmbarkedVehicle(EmbarkedVehicles[i]).Quantity));
+//        tn.StateIndex:= 1;
+//
+////        if TT3EmbarkedVehicle(EmbarkedVehicles[i]).getQueueLandCount <= 0 then
+//          str := 'Readying : '+ SecondToTimeString(Round(0));
+////        else
+////        begin
+////          for j := 0 to TT3EmbarkedVehicle(EmbarkedVehicles[i]).getQueueLandCount - 1 do begin
+////            queueEmb := TT3EmbarkedVehicle(EmbarkedVehicles[i]).getQueueLandItem(j);
+//
+////            countstr := countstr + '[' + SecondToTimeString(Round(queueEmb.ReadyingTime)) + ']';
+//
+////            if j <> TT3EmbarkedVehicle(EmbarkedVehicles[i]).getQueueLandCount - 1 then
+////              countstr := countstr + ',';
+////          end;
+//
+////          str := 'Readying : '+ countstr;
+////        end;
+//
+//        tn := tvEmbarkedPlatforms.Items.AddChild(temp, str);
+//        tn.StateIndex := 2;
+//
+//        tn := tvEmbarkedPlatforms.Items.AddChild(temp,
+//              'Launch Alert : '+ IntToStr
+//              (TT3EmbarkedVehicle(EmbarkedVehicles[i]).LaunchAlert));
+//        tn.StateIndex := 3;
+//      end;
+//    end;
+//  end;
+//
+//  tvEmbarkedPlatforms.FullExpand;
 end;
 
 procedure TfrmToteDisplay.OnStatusDLComboBoxChange(Sender : TObject);
