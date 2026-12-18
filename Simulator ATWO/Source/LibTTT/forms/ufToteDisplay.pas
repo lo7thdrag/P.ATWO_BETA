@@ -440,7 +440,6 @@ type
     pnlTooop: TPanel;
     pnlGroupBox: TPanel;
     lvSystemState: TListView;
-    lvPlatforms: TListView;
     Panel13: TPanel;
     lvWeaponEngagement: TListView;
     lvPlatformRemovalSum: TListView;
@@ -1260,8 +1259,12 @@ type
     pnlECSparator: TPanel;
     pnlESSparator: TPanel;
     pnl1: TPanel;
-    pnlPSSparator: TPanel;
+
     pnlPlatformStatusFooter: TPanel;
+    img4: TImage;
+    img5: TImage;
+    lbl28: TLabel;
+    lvPlatforms: TListView;
     // pnlRightUp: TPanel;
     // pnlRightBottom: TPanel;
     procedure btnPlatformStatusClick(sender: TObject);
